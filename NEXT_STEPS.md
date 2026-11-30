@@ -69,6 +69,8 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 
 - v0.22.2 (30 nov): **pozele 102-107 în joc** (`tools/art15.py`, `art/pet_*_idle.png`): idle 8 cadre pentru toți pets (`pt_<id>_i0..7`), scalate la mărimea planșei de mers. Nano Slime puțin mai mare.
 
+- v0.22.3 (30 nov): **fix „freeze” monștri** – cadrul HURT apare max o dată la 0.55 s (`e.hcd`), altfel doar un flash alb scurt (`e.fl`); atacul are prioritate față de HURT; timerele (hurt/aT/hb) scad și pentru monștrii din grup (rămâneau blocați pe HURT după Nova/Orbital); monstrul folosește mersul doar când chiar se mișcă (`e.mv`), altfel stă cu o mică respirație; sunetul de lovitură max o dată la 80 ms (sacada pe telefon).
+
 **Urmează:**
 1. Marius spune cum se simte mega bossul (mărime, cât de greu e, recompense) și animațiile noi.
 2. Mers 8 cadre și pentru monștrii Lv 2 / Lv 3 (planșe noi, dacă vrea Marius).
