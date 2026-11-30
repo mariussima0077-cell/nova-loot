@@ -304,7 +304,7 @@ const skIcon=id=>A['sk_'+id]?{src:A['sk_'+id],f:''}:{src:A[SK[id].ic],f:SK[id].h
 const slotOf=id=>SLOTS.find(s=>s.id===id);
 const ico=id=>'<svg viewBox="0 0 24 24">'+slotOf(id).p+'</svg>';
 
-const V='0.25.0';
+const V='0.25.1';
 const KEY='novaloot_v1';
 const DEF={gold:0,gems:50,keys:30,lvl:1,xp:0,stage:0,gear:{},crate:1,drone:1,auto:false,autoSk:true,seen:false,snd:true,spd:1,tk:5,core:10,deq:['ion',null,null],dautoEq:true,sk:{nova:{g:0,c:0,l:1},od:{g:0,c:0,l:1}},eq:['nova','od',null,null],autoEq:true,fr:{d:'',n:0},pets:{pup:{g:0,c:0}},peq:['pup',null,null],petAuto:true,dg:{d:'',sel:'gem',gem:{c:0,n:0,l:1},box:{c:0,n:0,l:1},tk:{c:0,n:0,l:1}}};
 let S=JSON.parse(JSON.stringify(DEF));
@@ -618,7 +618,7 @@ function ciDay(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+
 function ciS(){if(!S.ci||typeof S.ci!=='object')S.ci={d:'',n:0};return S.ci}
 function ciCan(){return ciS().d!==ciDay()}
 function ciN(){const c=ciS();return c.n>=7&&ciCan()?0:Math.min(7,c.n)}
-function ciR(i){return [[100,0],[0,1],[150,0],[0,2],[200,0],[0,3],[500,5]][i]}
+function ciR(i){return [[100,0],[0,20],[150,0],[0,25],[200,0],[0,30],[500,40]][i]}
 function ciLeft(){const d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1),s=Math.max(0,Math.floor((m-d)/1000));return Math.floor(s/3600)+'h '+String(Math.floor(s/60)%60).padStart(2,'0')+'m'}
 function eventsM(){const can=ciCan(),n=ciN();
   openM('EVENTS','<button class="dgc" id="mCI" style="border-color:#27e0f0">'+(A.ci_bn?'<img alt="" src="'+A.ci_bn+'">':'<span class="dgcp" style="color:#7af3ff">DAILY CHECK-IN</span>')+'<span class="dgcn'+(can?' on':'')+'">'+(can?'CLAIM DAY '+(n+1):'DONE TODAY')+'</span></button><div class="note">More limited-time events will open here.</div>',false,'nb');

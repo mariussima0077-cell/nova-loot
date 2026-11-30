@@ -618,7 +618,7 @@ function ciDay(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+
 function ciS(){if(!S.ci||typeof S.ci!=='object')S.ci={d:'',n:0};return S.ci}
 function ciCan(){return ciS().d!==ciDay()}
 function ciN(){const c=ciS();return c.n>=7&&ciCan()?0:Math.min(7,c.n)}
-function ciR(i){return [[100,0],[0,1],[150,0],[0,2],[200,0],[0,3],[500,5]][i]}
+function ciR(i){return [[100,0],[0,20],[150,0],[0,25],[200,0],[0,30],[500,40]][i]}
 function ciLeft(){const d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1),s=Math.max(0,Math.floor((m-d)/1000));return Math.floor(s/3600)+'h '+String(Math.floor(s/60)%60).padStart(2,'0')+'m'}
 function eventsM(){const can=ciCan(),n=ciN();
   openM('EVENTS','<button class="dgc" id="mCI" style="border-color:#27e0f0">'+(A.ci_bn?'<img alt="" src="'+A.ci_bn+'">':'<span class="dgcp" style="color:#7af3ff">DAILY CHECK-IN</span>')+'<span class="dgcn'+(can?' on':'')+'">'+(can?'CLAIM DAY '+(n+1):'DONE TODAY')+'</span></button><div class="note">More limited-time events will open here.</div>',false,'nb');
