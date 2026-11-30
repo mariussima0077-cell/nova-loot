@@ -55,6 +55,8 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 - v0.20.0 (30 nov): **pozele 86-92 în joc** (`tools/art12.py`): iconițe `sk_ion/emp/mines/nano/guard/link`; Ion Barrage = proiectile `io_b*` + scânteie `io_s*`; EMP `em0..7`; Seeker Mines `mn_b*` + explozie `mn_x*`; Nano Repair `nr0..7`; Guardian Field `gf0..7` (construire / buclă / spargere); Overclock Link `lk0..7`.
 - v0.20.0 (cerut de Marius): **lada** – rate mai grele (Epic de la Lv 3, Legendary de la Lv 8, Mythic de la Lv 15 foarte rar), max Lv 30 (`CMAX`), cost ×1.5/nivel. **Grade echipament** mai diferite: multiplicatori 1 / 1.6 / 2.6 / 4.2 / 6.8 / 11, bonus crit/viteză crește cu gradul la pătrat. **Erou max Lv 200** (`HLMAX`, XP `30·1.12^(l-1)·(1+0.05l)`). **Dronă max Lv 200**, forme la 1/40/80/120/170, cost `2+floor(lv·0.35)` cores, damage `0.3+0.04·(lv-1)` × formă; cores: +3 stage, +8 boss, +25 Titan. **Valuri cu 2-4 monștri deodată** (`B.pack`, HP ×0.8 pentru cei din spate, bossii singuri); Plasma Nova / Orbital lovesc și grupul (`aoe`).
 
+- v0.20.1 (30 nov): erou +10 % (`hh=147.4*U`), glonțul și flacăra puștii mutate cu el.
+
 **Urmează:**
 1. Marius spune cum se simte mega bossul (mărime, cât de greu e, recompense) și animațiile noi.
 2. Mers 8 cadre și pentru monștrii Lv 2 / Lv 3 (planșe noi, dacă vrea Marius).
@@ -70,7 +72,7 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 ## Planșe cerute lui Marius și încă neprimite (cum se taie când vin)
 Toate 1536x1024 dacă nu scrie altfel; personaje/iconițe pe verde, efecte pe negru. Prompturile sunt în chatul din 30 nov (numerotate).
 
-- Nimic cerut acum.
+- **93-100 PETS** (cerut de Marius 30 nov): 93 = cele 6 pets una lângă alta (doar referință); 94 ROBO-PUP, 95 VOLT CAT, 96 HOVER OWL, 97 SCRAP DRAKE, 98 NANO SLIME, 99 SHELL TURTLE = câte 8 cadre 4×2 (1-4 mers/zbor, 5-8 atac/abilitate), pe verde, 1536x1024; 100 = iconițele lor 3×2. Sistemul de pets (summon/grade/bonusuri) încă nefăcut – de făcut când vin pozele.
 
 ## Cum continui într-un chat nou
 Marius scrie „continuăm Nova Loot”. Claude: atașează repository-ul `mariussima0077-cell/nova-loot` (push), citește `CLAUDE.md` + acest fișier, lucrează în `src/template.html`, construiește cu `python3 src/build.py X.Y.Z`, testează cu `tools/t.py` (scrie capturi; are nevoie de `out/index.html` – vezi calea din script), urcă pe `main`. Pozele noi: copiate în `art/`, tăiate cu un script nou în `tools/` (model: `art4.py`), adăugate în `src/art.json`.
