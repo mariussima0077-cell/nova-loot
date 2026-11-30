@@ -73,6 +73,9 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 
 - v0.22.4 (30 nov): **fără pauză la moartea monstrului** – monstrul mort trece în `B.dying` (animația de moarte separată), următorul din grup devine imediat țintă (erou, dronă, pets continuă). La ultimul monstru din val pets stau pe loc (idle) 0.6 s, apoi pornesc cu eroul. Fix: monștrii nu mai atacă în timp ce merg (`if(!e.mv)`).
 
+- v0.23.0 (30 nov, cerut de Marius): **DUNGEONS** (`DG`, `dungeonM`, `dgStart`, `dgEnd`, `S.dg`). 3 dungeon-uri cu niveluri 1-100: **Crystal Mine** (diamante, `40+15·(L-1)`, fundal Alien Hive), **Crate Vault** (chei de ladă, `12+3·(L-1)`, Industrial Zone), **Ticket Lab** (tichete summon, `2+floor((L-1)/3)`, Neon City). 2 intrări pe zi fiecare, consumate DOAR la victorie; SWEEP = recompensa celui mai bun nivel trecut, instant. Lupta: 3 valuri (ultimul = Warden), 60 s (`DGT`), dificultate = stage `2+(L-1)·3`; fără recompensele de boss din campanie. Moarte / timp expirat = eșec fără intrare consumată. Valul din campanie se păstrează (`cw`). Săgeți ◀ ▶ pentru nivel (până la cel mai bun + 1).
+- Bannerele dungeon-urilor = provizorii (chenar punctat) până vin pozele **108 Crystal Mine, 109 Crate Vault, 110 Ticket Lab** (1536x1024, se taie centrul 3:1 → `dg_gem`, `dg_box`, `dg_tk`, script nou `tools/art16.py`).
+
 **Urmează:**
 1. Marius spune cum se simte mega bossul (mărime, cât de greu e, recompense) și animațiile noi.
 2. Mers 8 cadre și pentru monștrii Lv 2 / Lv 3 (planșe noi, dacă vrea Marius).
@@ -88,7 +91,8 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 ## Planșe cerute lui Marius și încă neprimite (cum se taie când vin)
 Toate 1536x1024 dacă nu scrie altfel; personaje/iconițe pe verde, efecte pe negru. Prompturile sunt în chatul din 30 nov (numerotate).
 
-- De discutat cu Marius: ce intră în DUNGEONS și EVENTS.
+- 108, 109, 110: bannere DUNGEONS (vezi v0.23.0).
+- De discutat cu Marius: ce intră în EVENTS.
 
 ## Cum continui într-un chat nou
 Marius scrie „continuăm Nova Loot”. Claude: atașează repository-ul `mariussima0077-cell/nova-loot` (push), citește `CLAUDE.md` + acest fișier, lucrează în `src/template.html`, construiește cu `python3 src/build.py X.Y.Z`, testează cu `tools/t.py` (scrie capturi; are nevoie de `out/index.html` – vezi calea din script), urcă pe `main`. Pozele noi: copiate în `art/`, tăiate cu un script nou în `tools/` (model: `art4.py`), adăugate în `src/art.json`.
