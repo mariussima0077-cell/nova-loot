@@ -77,6 +77,9 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 - v0.23.1 (cerut de Marius): pagina DUNGEONS = cele 3 bannere unul sub altul (`dungeonM`, carduri `.dgc` cu nume, recompensă, best Lv, intrări 2/2); apăsat pe banner → pagina dungeon-ului (`dgM(id)`) cu nivel, FIGHT, SWEEP, BACK. După luptă: NEXT LEVEL / TRY AGAIN.
 - v0.23.2: **pozele 108, 109, 110 în joc** – bannerele `dg_gem`, `dg_box`, `dg_tk` (`tools/art16.py`, originale `art/dg_*.png`, banda 3:1 de la 47 % din înălțime, 900x300).
 
+- v0.24.0 (cerut de Marius): **tutorial de început** – bula „TAP THE CRATE” deasupra lăzii (`S.tut` 0), apoi „KEEP OPENING” (1); la prima comparație de echipament (fereastra NEW GEAR) explicația verde/roșu + culorile gradelor (2 = gata). **NEW GEAR pentru toți**: diferența pe fiecare stat (Attack/Health, Crit, Speed) cu ▲ verde / ▼ roșu, verdict „BETTER — tap EQUIP” / „WORSE — SELL…”, butonul recomandat pulsează.
+- v0.24.0: **deblocare pe rând** (`ULS`, `S.ul`, `UL()`, `lockUI()`, `ulShow()`): DRONE după stage 1-2, SKILLS + SUMMON după 1-5, PETS după 1-10. Blocat = drona nu apare/nu trage, butoanele de skill + AUTO ascunse, SUMMON/SKILLS cu lacăt în bara de jos, tab-urile DRONE/PETS cu lacăt, pets nu luptă și nu dau bonus, summon-ul nu dă pets. La deblocare: fereastra NEW UNLOCK (OPEN duce la pagina respectivă). Salvările vechi (`S.seen`) = totul deblocat, fără tutorial.
+
 **Urmează:**
 1. Marius spune cum se simte mega bossul (mărime, cât de greu e, recompense) și animațiile noi.
 2. Mers 8 cadre și pentru monștrii Lv 2 / Lv 3 (planșe noi, dacă vrea Marius).
