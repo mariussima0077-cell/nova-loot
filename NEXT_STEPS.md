@@ -59,6 +59,8 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 ## Planșe cerute lui Marius și încă neprimite (cum se taie când vin)
 Toate 1536x1024 dacă nu scrie altfel; personaje/iconițe pe verde, efecte pe negru. Prompturile sunt în chatul din 30 nov (numerotate).
 
+- **72 / 73 / 74 – Titan MK-1 / MK-2 / MK-3 mers 8 cadre** (4×2, pe verde; prompturi date 30 nov, referințe numerotate) → `mb1_w0..7`, `mb2_w*`, `mb3_w*`. Acum mega bossul intră alunecând cu cadrele de idle; de folosit mersul cât timp `e.x-hx>e.range` sau `B.mode==='advance'`. Taie cu `frames()` + `pack(...,'feet')`, același canvas ca `mb*_0`.
+
 ## Cum continui într-un chat nou
 Marius scrie „continuăm Nova Loot”. Claude: atașează repository-ul `mariussima0077-cell/nova-loot` (push), citește `CLAUDE.md` + acest fișier, lucrează în `src/template.html`, construiește cu `python3 src/build.py X.Y.Z`, testează cu `tools/t.py` (scrie capturi; are nevoie de `out/index.html` – vezi calea din script), urcă pe `main`. Pozele noi: copiate în `art/`, tăiate cu un script nou în `tools/` (model: `art4.py`), adăugate în `src/art.json`.
 
