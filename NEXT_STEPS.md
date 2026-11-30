@@ -47,6 +47,8 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 - v0.17.0 (30 nov, cerut de Marius): **DRONE CORES** – resursă nouă (`S.core`, start 10; salvările vechi primesc 10 + 3 × nivelul dronei). Drona se upgradează DOAR cu cores (cost `3+floor(lv*0.9)`), nu cu aur. Câștig: +2 la fiecare stage, +5 boss Warden, +15 Titan. Max Lv 50.
 - v0.17.0: **formele dronei** (`DFORM`): BOLT Lv 1, HORNET Lv 10, RAPTOR Lv 20, PHANTOM Lv 30, SENTINEL Lv 40. Fiecare formă: +15 % damage, trage mai des (1.8 → 1.6 → 1.4 → 1.2 → 1.0 s), +4 % mărime. Butonul devine verde EVOLVE la pragul formei. Pagina DRONES: bandă cu cele 5 forme. Sprite-urile: `d1_0..7` / `df1_0..7` (HORNET) … `d4_*` / `df4_*` (SENTINEL); până vin pozele, codul folosește forma anterioară (`dPre()`).
 
+- v0.17.1 (30 nov): **pozele 72, 73, 74 în joc** (`tools/art10.py`; originale `art/titan1/2/3_walk8.png`): Titan MK-1 / MK-2 / MK-3 merg cu 8 cadre (`mb1_w0..7`, `mb2_w*`, `mb3_w*`) cât timp vin spre erou (`e.x-hx>e.range` sau `B.mode==='advance'`), apoi trec pe idle / charge / fire. Cadrele sunt scalate la mărimea din idle.
+
 **Urmează:**
 1. Marius spune cum se simte mega bossul (mărime, cât de greu e, recompense) și animațiile noi.
 2. Mers 8 cadre și pentru monștrii Lv 2 / Lv 3 (planșe noi, dacă vrea Marius).
@@ -61,8 +63,6 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 
 ## Planșe cerute lui Marius și încă neprimite (cum se taie când vin)
 Toate 1536x1024 dacă nu scrie altfel; personaje/iconițe pe verde, efecte pe negru. Prompturile sunt în chatul din 30 nov (numerotate).
-
-- **72 / 73 / 74 – Titan MK-1 / MK-2 / MK-3 mers 8 cadre** (4×2, pe verde; prompturi date 30 nov, referințe numerotate) → `mb1_w0..7`, `mb2_w*`, `mb3_w*`. Acum mega bossul intră alunecând cu cadrele de idle; de folosit mersul cât timp `e.x-hx>e.range` sau `B.mode==='advance'`. Taie cu `frames()` + `pack(...,'feet')`, același canvas ca `mb*_0`.
 
 - **75 – iconița Drone Core** (1024x1024, pe verde) → `i_core`; de pus în pagina DRONES și în toast-uri în loc de textul „cores”.
 - **76 – cele 5 forme ale dronei una lângă alta** (1536x1024, pe verde) – doar referință de design pentru 77-84, nu intră în joc.
