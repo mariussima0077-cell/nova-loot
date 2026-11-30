@@ -49,6 +49,9 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 
 - v0.17.1 (30 nov): **pozele 72, 73, 74 în joc** (`tools/art10.py`; originale `art/titan1/2/3_walk8.png`): Titan MK-1 / MK-2 / MK-3 merg cu 8 cadre (`mb1_w0..7`, `mb2_w*`, `mb3_w*`) cât timp vin spre erou (`e.x-hx>e.range` sau `B.mode==='advance'`), apoi trec pe idle / charge / fire. Cadrele sunt scalate la mărimea din idle.
 
+- v0.18.0 (30 nov): **pozele 75, 77-85 în joc** (`tools/art11.py`; originale `art/hornet|raptor|phantom|sentinel_hover|fire.png`, `drone_evolve.png`, `core_icon.png`): formele HORNET/RAPTOR/PHANTOM/SENTINEL (`d1..d4_0..7`, `df1..df4_0..7`), mărimea pe formă `DSZ`, gura de foc `DMZ` (laserul pleacă din tun), efect EVOLVE `ev0..7` (în luptă pe dronă + în pagina DRONES), iconița `i_core` lângă cores.
+- v0.19.0 (30 nov, cerut de Marius): **skill-uri de DRONĂ** – în același `SK` cu `dr:1`: Ion Barrage, EMP Burst, Seeker Mines, Nano Repair, Guardian Field, Overclock Link. Același summon (`ALLSK`), grade până la **Mythic** (skill-urile eroului rămân max Legendary, `HMAX=4`; șanse 45/30/17/6.2/1.5/0.3). Se echipează DOAR din pagina DRONES: 3 sloturi `S.deq`, AUTO EQUIP pe grad (`S.dautoEq`, `dAutoEquip()`), drona le folosește singură (`dcast`, `B.dsk`). Toți jucătorii primesc Ion Barrage Common. Iconițele și efectele sunt provizorii (iconițe recolorate, efecte Nova/Repair/Shield/Overdrive recolorate) până vin pozele 86-92.
+
 **Urmează:**
 1. Marius spune cum se simte mega bossul (mărime, cât de greu e, recompense) și animațiile noi.
 2. Mers 8 cadre și pentru monștrii Lv 2 / Lv 3 (planșe noi, dacă vrea Marius).
@@ -64,10 +67,8 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 ## Planșe cerute lui Marius și încă neprimite (cum se taie când vin)
 Toate 1536x1024 dacă nu scrie altfel; personaje/iconițe pe verde, efecte pe negru. Prompturile sunt în chatul din 30 nov (numerotate).
 
-- **75 – iconița Drone Core** (1024x1024, pe verde) → `i_core`; de pus în pagina DRONES și în toast-uri în loc de textul „cores”.
-- **76 – cele 5 forme ale dronei una lângă alta** (1536x1024, pe verde) – doar referință de design pentru 77-84, nu intră în joc.
-- **77/78 HORNET plutire / tras, 79/80 RAPTOR, 81/82 PHANTOM, 83/84 SENTINEL** (1536x1024, 4×2 = 8 cadre, pe verde, ca `drone_hover.png` / `drone_fire.png`) → `d1_0..7` + `df1_0..7` … `d4_*` / `df4_*`. Taie ca în `art4.py` (cutie comună pe planșă, h=150).
-- **85 – efect EVOLVE al dronei** (1536x1024, 4×2, pe negru) → `ev0..7`, de pus la evoluție.
+- **86 – iconițele celor 6 skill-uri de dronă** (1536x1024, 3×2, pe verde) → `sk_ion`, `sk_emp`, `sk_mines`, `sk_nano`, `sk_guard`, `sk_link` (codul le folosește singur prin `skIcon`).
+- **87 Ion Barrage** (proiectil + scânteie, pe negru), **88 EMP Burst** (8 cadre, negru), **89 Seeker Mines** (rachetă mică 4 + explozie 4, negru), **90 Nano Repair** (8, negru), **91 Guardian Field** (8, negru), **92 Overclock Link** (8, negru) – de legat în `dcast` și în desenare (acum provizorii).
 
 ## Cum continui într-un chat nou
 Marius scrie „continuăm Nova Loot”. Claude: atașează repository-ul `mariussima0077-cell/nova-loot` (push), citește `CLAUDE.md` + acest fișier, lucrează în `src/template.html`, construiește cu `python3 src/build.py X.Y.Z`, testează cu `tools/t.py` (scrie capturi; are nevoie de `out/index.html` – vezi calea din script), urcă pe `main`. Pozele noi: copiate în `art/`, tăiate cu un script nou în `tools/` (model: `art4.py`), adăugate în `src/art.json`.
