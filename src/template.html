@@ -315,6 +315,8 @@ const crateCost=()=>Math.round(120*Math.pow(1.7,S.crate-1));
 const DFORM=[{n:'BOLT',lv:1,r:1.8},{n:'HORNET',lv:10,r:1.6},{n:'RAPTOR',lv:20,r:1.4},{n:'PHANTOM',lv:30,r:1.2},{n:'SENTINEL',lv:40,r:1.0}],DMAX=50;
 const dForm=(l=S.drone)=>{let k=0;DFORM.forEach((f,i)=>{if(l>=f.lv)k=i});return k};
 const dPre=(k=dForm())=>{for(let i=k;i>0;i--)if(IM['d'+i+'_7'])return ['d'+i+'_','df'+i+'_'];return ['d_','df_']};
+/* mărimea pe ecran și gura de foc (fracții din lățime / înălțime) pe formă */
+const DSZ=[1,1.12,1.12,1.2,1.42],DMZ=[[0.38,0.5],[0.45,0.2],[0.47,0.25],[0.47,0.22],[0.46,0.33]];
 const droneCost=()=>3+Math.floor(S.drone*0.9);
 const droneMul=()=>(0.3+0.1*(S.drone-1))*(1+0.15*dForm());
 function stats(g){g=g||S.gear;let atk=8+2*S.lvl,hp=80+20*S.lvl,crit=5,spd=0;
@@ -326,7 +328,7 @@ let ST=stats();
 const cv=$('cv'),cx=cv.getContext('2d');
 let W=360,H=320,G=250,U=1,DPR=1;
 function resize(){const r=cv.parentElement.getBoundingClientRect();W=Math.max(200,r.width);H=Math.max(200,r.height);DPR=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);G=H*0.8;U=Math.min(1,Math.max(0.5,H/740))}
-const HX=()=>W*0.24;const FXT={ex:0.6,nv:0.5,rx:0.34,rp:0.75,ob:0.8};
+const HX=()=>W*0.24;const FXT={ev:0.8,ex:0.6,nv:0.5,rx:0.34,rp:0.75,ob:0.8};
 const B={mode:'advance',wave:0,t:0,scroll:0,hero:{hp:0,max:1,at:0,cd:0,atT:0,hurt:0},en:null,bolts:[],fx:[],nums:[],coins:[],beam:0,ebeam:0,dcd:1,sk:[2,4,6,8],od:0,shake:0,banner:null,spawn:0.8,deadT:0,ring:0,shield:0,surge:0,dfT:0,q:[]};
 const PAL=[{a:'#0b1030',b:'#2a1e5c',n:'#27e0f0',g:'#161d48',f:'#141b44',k:'#1c2760'},{a:'#1a0b2e',b:'#5c1e4f',n:'#ff4fd8',g:'#24133c',f:'#1e1036',k:'#33184e'},{a:'#04201f',b:'#0e4a45',n:'#3ddc84',g:'#0b2626',f:'#082020',k:'#0f3533'},{a:'#200c08',b:'#5c2a1e',n:'#ffb02e',g:'#26130e',f:'#200f0b',k:'#391b13'}];
 const stars=[];for(let i=0;i<46;i++)stars.push([Math.random(),Math.random()*0.62,0.6+Math.random()*1.2,Math.random()*6]);
@@ -411,10 +413,10 @@ function draw(){const p=PAL[Math.floor(S.stage/10)%PAL.length];cx.setTransform(D
   /* drone */
   const dx=hx-32*U,dy=G-206*U+Math.sin(B.t*3.2)*6*U;
   cx.fillStyle='rgba(0,0,0,.25)';cx.beginPath();cx.ellipse(dx,G+2,16*U,3.5*U,0,0,7);cx.fill();
-  {let df=null;const de=B.en;if(B.dfT>0)df=Math.min(7,3+Math.floor((1-B.dfT/0.3)*5));else if(B.mode==='fight'&&de&&!de.dead&&B.dcd<0.2)df=Math.min(3,1+Math.floor((0.2-B.dcd)/0.2*3));{const dp=dPre();spr(df!=null?dp[1]+df:dp[0]+(Math.floor(B.t*12)%8),dx,dy+26*U,52.5*U*(1+0.04*dForm()),false,1)}}
+  {let df=null;const de=B.en;if(B.dfT>0)df=Math.min(7,3+Math.floor((1-B.dfT/0.3)*5));else if(B.mode==='fight'&&de&&!de.dead&&B.dcd<0.2)df=Math.min(3,1+Math.floor((0.2-B.dcd)/0.2*3));{const dp=dPre(),dk=dp[0]==='d_'?0:+dp[0][1],dh=52.5*U*DSZ[dk],nm=df!=null?dp[1]+df:dp[0]+(Math.floor(B.t*12)%8),im=IM[nm];spr(nm,dx,dy+26*U,dh,false,1);B.dpos={x:dx,y:dy+26*U-dh/2};B.dmz=im?{x:dx+dh*im.width/im.height*DMZ[dk][0],y:dy+26*U-dh*DMZ[dk][1]}:null}}
   
   const e=B.en;
-  if(B.beam>0&&e)beam(dx+20*U,dy+3*U,e.x,eMid(e),'c',15*U,B.beam>0.08);
+  if(B.beam>0&&e)beam(B.dmz?B.dmz.x:dx+20*U,B.dmz?B.dmz.y:dy+3*U,e.x,eMid(e),'c',15*U,B.beam>0.08);
   /* hero */
   shadow(hx,30*U);
   if(B.od>0||B.surge>0){const im=IM.od7?IM['od'+(Math.floor(B.t*12)%8)]:IM['od'+(Math.floor(B.t*10)%4)],ow=130*U,oh=ow*im.height/im.width;cx.globalCompositeOperation='lighter';cx.drawImage(im,hx-ow/2,G+12*U-oh,ow,oh);cx.globalCompositeOperation='source-over'}
@@ -442,6 +444,7 @@ function draw(){const p=PAL[Math.floor(S.stage/10)%PAL.length];cx.setTransform(D
   for(const b of B.bolts){const im=IM.fx_bolt,bh=24*U,bw=bh*im.width/im.height;cx.drawImage(im,b.x-bw+6*U,b.y-bh/2,bw,bh)}
   if(h.atT>0.15&&B.mode==='fight'){const im=IM.fx_muz,mh=44*U,mw=mh*im.width/im.height;cx.drawImage(im,hx+51*U,G-70*U-mh/2,mw,mh)}
   for(const f of B.fx){if(f.k==='sp'){const k=f.t/0.18,im=f.c?IM.fx_hit1:IM.fx_hit0,sh=(f.c?84:54)*U*(0.7+0.6*k),sw=sh*im.width/im.height;cx.globalAlpha=1-k*k;cx.drawImage(im,f.x-sw/2,f.y-sh/2,sw,sh);cx.globalAlpha=1}
+    else if(f.k==='ev'){const im=IM['ev'+Math.min(7,Math.floor(f.t/0.8*8))];if(im){const d=B.dpos||{x:f.x,y:f.y};cx.drawImage(im,d.x-f.s/2,d.y-f.s/2,f.s,f.s)}}
     else if(f.k==='nv'){const im=IM.nv7?IM['nv'+Math.min(7,Math.floor(f.t/0.5*8))]:IM['nv'+Math.min(3,Math.floor(f.t/0.5*4))],sw=f.s*im.width/im.height;cx.drawImage(im,f.x-sw/2,f.y-f.s/2,sw,f.s)}
     else if(f.k==='rx'){const k=f.t/0.34,im=IM.rx,sh=f.s*(0.55+0.75*k),sw=sh*im.width/im.height;cx.globalAlpha=1-k*k;cx.drawImage(im,f.x-sw/2,f.y-sh/2,sw,sh);cx.globalAlpha=1}
     else if(f.k==='rp'){const k=f.t/0.75,im=k<0.3?IM.rp0:IM.rp1,sw=f.s*(k<0.3?1:0.95),sh=sw*im.height/im.width;cx.globalAlpha=k<0.1?k/0.1:k>0.7?(1-k)/0.3:1;cx.drawImage(im,f.x-sw/2,f.y+13*U-sh,sw,sh);cx.globalAlpha=1}
@@ -505,6 +508,7 @@ for(let i=0;i<4;i++)$('sk'+i).onclick=()=>{if(!S.eq[i]){skillsM();return}cast(i)
 setInterval(()=>{for(let i=0;i<4;i++){const b=$('sk'+i),w=B.sk[i]>0&&!!S.eq[i];b.classList.toggle('wait',w);if(w)b.lastElementChild.textContent=Math.ceil(B.sk[i])}},120);
 function heroM(){const s=ST;openM('HERO · UNIT-7','<img src="'+A.h_port+'" alt="" style="display:block;height:150px;margin:0 auto 8px;filter:drop-shadow(0 0 10px rgba(39,224,240,.45))">'+row('Level',S.lvl)+row('Power',fmt(s.power))+row('Attack',fmt(s.atk))+row('Health',fmt(s.hp))+row('Crit chance',s.crit.toFixed(1)+'%')+row('Attack speed',s.aps.toFixed(2)+'/s')+'<div class="btns" style="margin-top:8px"><button class="btn" id="mSnd">SOUND<small>'+(S.snd?'ON':'OFF')+'</small></button><button class="btn" id="mR">RESET<small>progress</small></button></div><div class="note">Nova Loot v'+V+'</div>',false,'nh');
   $('mSnd').onclick=()=>{S.snd=!S.snd;save();if(S.snd)ac();heroM()};let arm=false;$('mR').onclick=e=>{if(!arm){arm=true;e.currentTarget.innerHTML='TAP AGAIN<small>to confirm</small>';return}const snd=S.snd;S=JSON.parse(JSON.stringify(DEF));S.snd=snd;save();B.wave=0;B.en=null;B.mode='advance';B.hero.hp=stats().hp;gear();hud();closeM()}}
+const CO=()=>A.i_core?'<img class="tki" alt="" src="'+A.i_core+'">':'';
 const TK=()=>'<img class="tki" alt="" src="'+(A.i_ticket||A.n_summon)+'">';
 const skImg=id=>{const ic=skIcon(id);return '<img alt="" src="'+ic.src+'"'+(ic.f?' style="filter:'+ic.f+'"':'')+'>'};
 function fixEq(){const seen={};for(let i=0;i<4;i++){const id=S.eq[i];if(!id||!SK[id]||!S.sk[id]||seen[id])S.eq[i]=null;else seen[id]=1}if(!S.eq.some(Boolean)){S.eq[0]=S.sk.nova?'nova':Object.keys(S.sk)[0]||null}}
@@ -558,9 +562,9 @@ function skillsM(){fixEq();if(!selSk||!S.sk[selSk])selSk=S.eq.find(Boolean);cons
 function droneM(){const c=droneCost(),k=dForm(),f=DFORM[k],nx=DFORM[k+1],mx=S.drone>=DMAX,dp=dPre(k);
   const strip=DFORM.map((d,i)=>'<div style="flex:1;text-align:center;opacity:'+(i<=k?1:.45)+'"><img alt="" src="'+A[dPre(i)[0]+'0']+'" style="height:30px;'+(i>k?'filter:grayscale(1) brightness(.6)':'')+'"><div style="font-size:9px;color:'+(i===k?'#7af3ff':'#9aa6c8')+'">'+d.n+'</div><div style="font-size:9px;color:#9aa6c8">Lv '+d.lv+'</div></div>').join('');
   const evo=nx&&S.drone+1>=nx.lv;
-  openM('DRONE · '+f.n,'<img alt="" src="'+A[dp[0]+'0']+'" style="display:block;height:84px;margin:4px auto 6px"><div style="display:flex;gap:2px;margin:0 0 8px">'+strip+'</div>'+row('Level',S.drone+(mx?' (MAX)':''))+row('Laser damage',Math.round(droneMul()*100)+'% ATK')+row('Fire rate','every '+f.r+'s')+(mx?'':row('Next level',Math.round((0.3+0.1*S.drone)*(1+0.15*dForm(S.drone+1))*100)+'% ATK'))+(nx?row('Next form',nx.n+' at Lv '+nx.lv):'')+row('Drone Cores',fmt(S.core))+
-   (mx?'':'<button class="btn '+(evo?'go':'gold')+'" id="mU" style="width:100%;margin-top:6px"'+(S.core<c?' disabled':'')+'>'+(evo?'EVOLVE':'UPGRADE')+'<small>'+fmt(c)+' cores</small></button>')+'<div style="font-size:10px;color:#9aa6c8;text-align:center;margin-top:6px">Cores: +2 every stage, +5 boss, +15 Titan</div>',false,'nd');
-  if(!mx)$('mU').onclick=()=>{if(S.core<c)return;S.core-=c;S.drone++;const nk=dForm();SFX.lvl();if(nk>k){SFX.rare();toast('DRONE EVOLVED  '+DFORM[nk].n,'#7af3ff')}hud();save();droneM()}}
+  openM('DRONE · '+f.n,'<div style="position:relative;height:84px;margin:4px auto 6px"><img alt="" src="'+A[dp[0]+'0']+'" style="display:block;height:84px;margin:0 auto"><img id="dEv" alt="" style="position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;mix-blend-mode:screen;pointer-events:none;display:none"></div><div style="display:flex;gap:2px;margin:0 0 8px">'+strip+'</div>'+row('Level',S.drone+(mx?' (MAX)':''))+row('Laser damage',Math.round(droneMul()*100)+'% ATK')+row('Fire rate','every '+f.r+'s')+(mx?'':row('Next level',Math.round((0.3+0.1*S.drone)*(1+0.15*dForm(S.drone+1))*100)+'% ATK'))+(nx?row('Next form',nx.n+' at Lv '+nx.lv):'')+row('Drone Cores',CO()+fmt(S.core))+
+   (mx?'':'<button class="btn '+(evo?'go':'gold')+'" id="mU" style="width:100%;margin-top:6px"'+(S.core<c?' disabled':'')+'>'+(evo?'EVOLVE':'UPGRADE')+'<small>'+CO()+fmt(c)+' cores</small></button>')+'<div style="font-size:10px;color:#9aa6c8;text-align:center;margin-top:6px">Cores: +2 every stage, +5 boss, +15 Titan</div>',false,'nd');
+  if(!mx)$('mU').onclick=()=>{if(S.core<c)return;S.core-=c;S.drone++;const nk=dForm();SFX.lvl();if(nk>k){SFX.rare();B.fx.push({k:'ev',x:0,y:0,s:150*U,t:0});toast('DRONE EVOLVED  '+DFORM[nk].n,'#7af3ff')}hud();save();droneM();if(nk>k&&A.ev7){const im=$('dEv');let j=0;im.style.display='block';const st=()=>{if(!im.isConnected)return;if(j>7){im.style.display='none';return}im.src=A['ev'+j];j++;setTimeout(st,95)};st()}}}
 function crateM(){const c=crateCost(),w=crateW(S.crate),w2=crateW(S.crate+1),t=w.reduce((a,b)=>a+b,0),t2=w2.reduce((a,b)=>a+b,0);let o='';
   RAR.forEach((r,i)=>{const p=w[i]/t*100,p2=w2[i]/t2*100;o+='<div class="odd"><span style="color:'+r.c+'">'+r.n+'</span><div class="bar"><i style="width:'+Math.max(p>0?2:0,p)+'%;background:'+r.c+'"></i></div><span class="'+(p2>p?'up':'')+'">'+(p<10?p.toFixed(1):p.toFixed(0))+'%</span></div>'});
   openM('SUPPLY CRATE · Lv '+S.crate,o+'<button class="btn gold" id="mU" style="width:100%;margin-top:8px"'+(S.gold<c?' disabled':'')+'>UPGRADE<small>'+fmt(c)+' gold · better drop rates</small></button><div class="note">Epic unlocks at Lv 2, Legendary at Lv 4, Mythic at Lv 7. Gear level follows the hero level.</div>');
