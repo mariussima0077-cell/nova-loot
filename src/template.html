@@ -209,6 +209,8 @@ button:active{transform:scale(.94)}
 .sr.done{animation:smpop .28s}.sr.done.hi{filter:drop-shadow(0 0 6px var(--c))}
 .sres .sr b{left:3%;right:3%;white-space:nowrap;font-size:9px}
 .smn{text-align:center;font-weight:700;min-height:20px;margin-bottom:4px}
+/* v0.14.0 – 4 skill-uri echipate */
+#skills{gap:5px;right:6px}.sk{width:46px;height:46px}.sk .cd{inset:5px;font-size:14px}.sk.none{opacity:.35}.sk.none img{filter:grayscale(1) brightness(.6)}
 </style>
 </head>
 <body>
@@ -226,8 +228,10 @@ button:active{transform:scale(.94)}
     <div id="skills">
       <button id="spd" aria-label="Game speed">×1</button>
       <button id="ask"><img data-i="i_auto" alt="">AUTO</button>
-      <button class="sk" id="sk0" aria-label="Plasma Nova"><img data-i="i_nova" alt=""><span class="cd"></span></button>
-      <button class="sk s2" id="sk1" aria-label="Overdrive"><img data-i="i_od" alt=""><span class="cd"></span></button>
+      <button class="sk" id="sk0" aria-label="Skill 1"><img data-i="i_nova" alt=""><span class="cd"></span></button>
+      <button class="sk" id="sk1" aria-label="Skill 2"><img data-i="i_od" alt=""><span class="cd"></span></button>
+      <button class="sk" id="sk2" aria-label="Skill 3"><img data-i="i_nova" alt=""><span class="cd"></span></button>
+      <button class="sk" id="sk3" aria-label="Skill 4"><img data-i="i_od" alt=""><span class="cd"></span></button>
     </div>
     <div id="toasts"></div>
     
@@ -288,9 +292,10 @@ const ico=id=>'<svg viewBox="0 0 24 24">'+slotOf(id).p+'</svg>';
 
 const V='__VER__';
 const KEY='novaloot_v1';
-const DEF={gold:0,gems:50,keys:30,lvl:1,xp:0,stage:0,gear:{},crate:1,drone:1,auto:false,autoSk:true,seen:false,snd:true,spd:1,tk:5,sk:{nova:{g:0,c:0,l:1},od:{g:0,c:0,l:1}},eq:['nova','od'],fr:{d:'',n:0}};
+const DEF={gold:0,gems:50,keys:30,lvl:1,xp:0,stage:0,gear:{},crate:1,drone:1,auto:false,autoSk:true,seen:false,snd:true,spd:1,tk:5,sk:{nova:{g:0,c:0,l:1},od:{g:0,c:0,l:1}},eq:['nova','od',null,null],autoEq:true,fr:{d:'',n:0}};
 let S=JSON.parse(JSON.stringify(DEF));
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+if(!Array.isArray(S.eq))S.eq=[];while(S.eq.length<4)S.eq.push(null);S.eq.length=4;if(S.autoEq===undefined)S.autoEq=true;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 function crateW(L){return [Math.max(12,100-7*L),38+5*L,10+4*L,L>=2?1+2*L:0.5,L>=4?0.4*L:0,L>=7?0.12*L:0]}
@@ -316,7 +321,7 @@ const cv=$('cv'),cx=cv.getContext('2d');
 let W=360,H=320,G=250,U=1,DPR=1;
 function resize(){const r=cv.parentElement.getBoundingClientRect();W=Math.max(200,r.width);H=Math.max(200,r.height);DPR=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);G=H*0.8;U=Math.min(1,Math.max(0.5,H/740))}
 const HX=()=>W*0.24;const FXT={ex:0.6,nv:0.45,rx:0.34,rp:0.75,ob:0.8};
-const B={mode:'advance',wave:0,t:0,scroll:0,hero:{hp:0,max:1,at:0,cd:0,atT:0,hurt:0},en:null,bolts:[],fx:[],nums:[],coins:[],beam:0,ebeam:0,dcd:1,sk:[2,4],od:0,shake:0,banner:null,spawn:0.8,deadT:0,ring:0,shield:0,surge:0,dfT:0,q:[]};
+const B={mode:'advance',wave:0,t:0,scroll:0,hero:{hp:0,max:1,at:0,cd:0,atT:0,hurt:0},en:null,bolts:[],fx:[],nums:[],coins:[],beam:0,ebeam:0,dcd:1,sk:[2,4,6,8],od:0,shake:0,banner:null,spawn:0.8,deadT:0,ring:0,shield:0,surge:0,dfT:0,q:[]};
 const PAL=[{a:'#0b1030',b:'#2a1e5c',n:'#27e0f0',g:'#161d48',f:'#141b44',k:'#1c2760'},{a:'#1a0b2e',b:'#5c1e4f',n:'#ff4fd8',g:'#24133c',f:'#1e1036',k:'#33184e'},{a:'#04201f',b:'#0e4a45',n:'#3ddc84',g:'#0b2626',f:'#082020',k:'#0f3533'},{a:'#200c08',b:'#5c2a1e',n:'#ffb02e',g:'#26130e',f:'#200f0b',k:'#391b13'}];
 const stars=[];for(let i=0;i<46;i++)stars.push([Math.random(),Math.random()*0.62,0.6+Math.random()*1.2,Math.random()*6]);
 function mkCity(n,minH,maxH){const a=[];let x=0;for(let i=0;i<n;i++){const w=30+Math.random()*46,h=minH+Math.random()*(maxH-minH),win=[];for(let k=0;k<4;k++)win.push([Math.random()*0.7+0.1,Math.random()*0.8+0.08]);a.push({x:x,w:w,h:h,win:win});x+=w+4+Math.random()*16}a.P=x;return a}
@@ -352,7 +357,7 @@ function cast(i,auto){const e=B.en,id=S.eq[i],k=SK[id],h=B.hero;if(!k||B.sk[i]>0
   else if(id==='surge'){SFX.od();B.surge=5*m}}
 function update(dt){B.t+=dt;const h=B.hero;h.max=ST.hp;if(h.hp>h.max)h.hp=h.max;
   if(B.banner){B.banner.t-=dt;if(B.banner.t<=0)B.banner=null}
-  B.sk[0]=Math.max(0,B.sk[0]-dt);B.sk[1]=Math.max(0,B.sk[1]-dt);B.od=Math.max(0,B.od-dt);B.shield=Math.max(0,B.shield-dt);B.dfT=Math.max(0,B.dfT-dt);B.surge=Math.max(0,B.surge-dt);B.shake=Math.max(0,B.shake-dt);B.ring=Math.max(0,B.ring-dt);
+  for(let i=0;i<4;i++)B.sk[i]=Math.max(0,B.sk[i]-dt);B.od=Math.max(0,B.od-dt);B.shield=Math.max(0,B.shield-dt);B.dfT=Math.max(0,B.dfT-dt);B.surge=Math.max(0,B.surge-dt);B.shake=Math.max(0,B.shake-dt);B.ring=Math.max(0,B.ring-dt);
   h.hurt=Math.max(0,h.hurt-dt);h.atT=Math.max(0,h.atT-dt);B.beam=Math.max(0,B.beam-dt);B.ebeam=Math.max(0,B.ebeam-dt);
   const e=B.en;if(e){e.hb=Math.max(0,(e.hb||0)-dt);e.hurt=Math.max(0,e.hurt-dt);e.aT=Math.max(0,e.aT-dt);e.at+=dt}
   if(B.mode==='dead'){B.deadT-=dt;if(B.deadT<=0){B.mode='advance';B.wave=0;B.en=null;h.hp=h.max;B.spawn=0.5;hud()}}
@@ -369,7 +374,7 @@ function update(dt){B.t+=dt;const h=B.hero;h.max=ST.hp;if(h.hp>h.max)h.hp=h.max;
       if(B.mode==='fight'){h.cd-=dt*(B.od>0?2:1);
         if(h.cd<=0){h.cd=1/ST.aps;h.atT=0.24;SFX.shoot();B.bolts.push({x:HX()+64*U,y:G-70*U})}
         B.dcd-=dt;if(B.dcd<=0){B.dcd=1.8;B.beam=0.16;B.dfT=0.3;SFX.drone();hit(e,ST.atk*droneMul(),false,'#7af3ff')}
-        if(S.autoSk){if(B.sk[0]<=0)cast(0,true);if(B.sk[1]<=0)cast(1,true)}}}}
+        if(S.autoSk){for(let i=0;i<4;i++)if(B.sk[i]<=0)cast(i,true)}}}}
   for(let i=B.bolts.length-1;i>=0;i--){const b=B.bolts[i];b.x+=720*U*dt;const t=B.en;
     if(!t||t.dead){if(b.x>W+40)B.bolts.splice(i,1)}
     else if(b.x>=t.x-(t.mega?46:18)*U){B.bolts.splice(i,1);const cr=B.surge>0||Math.random()*100<ST.crit;hit(t,ST.atk*(cr?2:1)*(0.92+Math.random()*0.16),cr);B.fx.push({k:'sp',x:t.x-(t.mega?40:14)*U,y:b.y,t:0,c:cr})}}
@@ -455,7 +460,7 @@ function hud(){ST=stats();$('lvn').textContent=S.lvl;$('pwn').textContent=fmt(ST
   const boss=S.stage%5===4;let p='';for(let i=0;i<5;i++)p+='<i class="'+(i<B.wave?'on ':'')+(boss&&i===4?'boss':'')+'"></i>';$('pips').innerHTML=p;
   $('bcs').textContent='Lv '+S.crate;$('bc').classList.toggle('can',S.gold>=crateCost());$('nd').classList.toggle('dot',S.gold>=droneCost());
   const ba=$('ba');ba.classList.toggle('lock',S.lvl<5);ba.classList.toggle('on',S.auto&&S.lvl>=5);$('bas').textContent=S.lvl<5?'hero Lv 5':(S.auto?'ON':'OFF');
-  for(let i=0;i<2;i++){if(!SK[S.eq[i]]||!S.sk[S.eq[i]])S.eq[i]=i?'od':'nova';const im=$('sk'+i).firstElementChild;if(im.dataset.k!==S.eq[i]){const ic=skIcon(S.eq[i]);im.dataset.k=S.eq[i];im.src=ic.src;im.style.filter=ic.f}}$('ns').classList.toggle('dot',freeLeft()>0);
+  fixEq();for(let i=0;i<4;i++){const b=$('sk'+i),im=b.firstElementChild,id=S.eq[i]||'';b.classList.toggle('none',!id);if(im.dataset.k!==id){im.dataset.k=id;if(id){const ic=skIcon(id);im.src=ic.src;im.style.filter=ic.f;b.setAttribute('aria-label',SK[id].n)}else{im.src=A.u_round||A.i_nova;im.style.filter=''}}}$('ns').classList.toggle('dot',freeLeft()>0);
   $('spd').textContent=S.spd>1?'×1.5':'×1';$('spd').classList.toggle('on',S.spd>1);$('ask').classList.toggle('on',S.autoSk);$('tap').classList.toggle('hint',!S.seen)}
 function gear(popId){const mk=ids=>ids.map(id=>{const it=S.gear[id];if(!it)return '<div class="slot" data-s="'+id+'"><img class="gi e" alt="" src="'+A['g_'+id+'_0']+'"></div>';return '<div class="slot r'+it.r+(popId===id?' pop':'')+'" data-s="'+id+'"><img class="gi" alt="" src="'+A['g_'+id+'_'+it.r]+'"><span class="l">Lv '+it.l+'</span></div>'}).join('');
   $('gl').innerHTML=mk(['helmet','armor','boots','core']);$('gr').innerHTML=mk(['blaster','gloves','visor','chip'])}
@@ -486,12 +491,16 @@ setInterval(()=>{if(S.keys<60){S.keys++;$('kn').textContent=S.keys}},20000);
 setInterval(save,5000);
 $('ba').onclick=()=>{if(S.lvl<5){toast('Unlocks at hero Lv 5 — sell gear for XP','#8fb6ff');return}S.auto=!S.auto;hud()};
 $('ask').onclick=()=>{S.autoSk=!S.autoSk;hud()};$('spd').onclick=()=>{S.spd=S.spd>1?1:1.5;hud();save()};
-$('sk0').onclick=()=>cast(0);$('sk1').onclick=()=>cast(1);
-setInterval(()=>{for(let i=0;i<2;i++){const b=$('sk'+i),w=B.sk[i]>0;b.classList.toggle('wait',w);if(w)b.lastElementChild.textContent=Math.ceil(B.sk[i])}$('sk1').classList.toggle('act',false)},120);
+for(let i=0;i<4;i++)$('sk'+i).onclick=()=>{if(!S.eq[i]){skillsM();return}cast(i)};
+setInterval(()=>{for(let i=0;i<4;i++){const b=$('sk'+i),w=B.sk[i]>0&&!!S.eq[i];b.classList.toggle('wait',w);if(w)b.lastElementChild.textContent=Math.ceil(B.sk[i])}},120);
 function heroM(){const s=ST;openM('HERO · UNIT-7','<img src="'+A.h_port+'" alt="" style="display:block;height:150px;margin:0 auto 8px;filter:drop-shadow(0 0 10px rgba(39,224,240,.45))">'+row('Level',S.lvl)+row('Power',fmt(s.power))+row('Attack',fmt(s.atk))+row('Health',fmt(s.hp))+row('Crit chance',s.crit.toFixed(1)+'%')+row('Attack speed',s.aps.toFixed(2)+'/s')+'<div class="btns" style="margin-top:8px"><button class="btn" id="mSnd">SOUND<small>'+(S.snd?'ON':'OFF')+'</small></button><button class="btn" id="mR">RESET<small>progress</small></button></div><div class="note">Nova Loot v'+V+'</div>',false,'nh');
   $('mSnd').onclick=()=>{S.snd=!S.snd;save();if(S.snd)ac();heroM()};let arm=false;$('mR').onclick=e=>{if(!arm){arm=true;e.currentTarget.innerHTML='TAP AGAIN<small>to confirm</small>';return}const snd=S.snd;S=JSON.parse(JSON.stringify(DEF));S.snd=snd;save();B.wave=0;B.en=null;B.mode='advance';B.hero.hp=stats().hp;gear();hud();closeM()}}
 const TK=()=>'<img class="tki" alt="" src="'+(A.i_ticket||A.n_summon)+'">';
 const skImg=id=>{const ic=skIcon(id);return '<img alt="" src="'+ic.src+'"'+(ic.f?' style="filter:'+ic.f+'"':'')+'>'};
+function fixEq(){const seen={};for(let i=0;i<4;i++){const id=S.eq[i];if(!id||!SK[id]||!S.sk[id]||seen[id])S.eq[i]=null;else seen[id]=1}if(!S.eq.some(Boolean)){S.eq[0]=S.sk.nova?'nova':Object.keys(S.sk)[0]||null}}
+function autoEquip(){const top=Object.keys(S.sk).filter(id=>SK[id]).sort((a,b)=>skM(b)-skM(a)||SKIDS.indexOf(a)-SKIDS.indexOf(b)).slice(0,4);
+  for(let i=0;i<4;i++)if(top.indexOf(S.eq[i])<0)S.eq[i]=null;const rest=top.filter(id=>S.eq.indexOf(id)<0);
+  for(let i=0;i<4&&rest.length;i++)if(!S.eq[i]){S.eq[i]=rest.shift();B.sk[i]=Math.max(B.sk[i],2)}}
 function freeLeft(){const d=new Date().toISOString().slice(0,10);if(!S.fr||S.fr.d!==d)S.fr={d:d,n:0};return Math.max(0,2-S.fr.n)}
 function pull(){const t=SKW.reduce((a,b)=>a+b,0);let r=Math.random()*t,g=0;for(let i=0;i<SKW.length;i++){if((r-=SKW[i])<0){g=i;break}}
   const id=SKIDS[Math.random()*SKIDS.length|0],o=S.sk[id];let st='';
@@ -501,7 +510,7 @@ function doSummon(n,free){if(free){if(freeLeft()<=0)return;S.fr.n++;n=1}
       openM('SUMMON','<div class="row"><span class="tx">Missing '+miss+' ticket'+(miss>1?'s':'')+'<small>Buy '+miss+' for '+cost+' gems? (100 gems = 1 ticket)</small></span></div><div class="btns"><button class="btn" id="mN">CANCEL</button><button class="btn go" id="mY">BUY + SUMMON</button></div>',false,'ns');
       $('mN').onclick=summonM;$('mY').onclick=()=>{if(S.gems<cost)return;S.gems-=cost;S.tk+=miss;doSummon(n)};return}
     S.tk-=n}
-  const res=[];for(let i=0;i<n;i++)res.push(pull());save();hud();
+  const res=[];for(let i=0;i<n;i++)res.push(pull());if(S.autoEq)autoEquip();save();hud();
   const cellH=(x,c)=>'<div class="sr r'+x.g+' '+c+'" style="--c:'+RAR[x.g].c+'">'+skImg(x.id).replace('<img','<img class="ic"')+'<b>'+x.st+'</b></div>';
   const btns='<div class="btns" style="margin-top:8px"><button class="btn" id="mK">SKILLS</button><button class="btn go" id="mO">AGAIN</button></div>';
   const grid=c=>'<div class="sres'+(n===1?' one':'')+'" id="smr" style="grid-template-columns:repeat('+Math.min(5,Math.max(3,n))+',1fr)">'+res.map(x=>cellH(x,c)).join('')+'</div><div class="smn" id="smn"></div>';
@@ -528,12 +537,14 @@ function summonM(){const f=freeLeft();openM('SUMMON',smStage()+row('Skill ticket
   '<div class="note">Missing tickets are bought with gems: 100 gems = 1 ticket. Every skill comes in 5 grades: Common 45% · Uncommon 30% · Rare 17% · Epic 6.5% · Legendary 1.5%. A higher grade makes the skill stronger, duplicates level it up.</div>',false,'ns');
   $('mF').onclick=()=>doSummon(1,true);$('m1').onclick=()=>doSummon(1);$('m10').onclick=()=>doSummon(10)}
 let selSk='';
-function skillsM(){if(!selSk||!S.sk[selSk])selSk=S.eq[0];const cell=id=>{const o=S.sk[id],eq=S.eq.indexOf(id);return '<div class="sc '+(o?'r'+(o.g||0):'lock')+(id===selSk?' pick':'')+'" data-k="'+id+'">'+skImg(id)+(o?'<b>Lv '+o.l+(o.l<10?' · '+o.c+'/'+skNeed(o.l):'')+'</b>':'<b>?</b>')+(eq>=0?'<i class="e">'+(eq+1)+'</i>':'')+'</div>'};
-  const k=SK[selSk],m=skM(selSk),gg=S.sk[selSk].g||0;
-  openM('SKILLS','<div class="sgrid">'+SKIDS.map(cell).join('')+'</div><div class="row"><span class="tx" style="color:'+RAR[gg].c+'">'+k.n.toUpperCase()+' · '+RAR[gg].n+'<small>'+k.d(m)+'</small></span><b>'+k.cd+'s</b></div><div class="btns"><button class="btn'+(S.eq[0]===selSk?' go':'')+'" id="mE0">SLOT 1<small>'+(S.eq[0]===selSk?'equipped':'equip')+'</small></button><button class="btn'+(S.eq[1]===selSk?' go':'')+'" id="mE1">SLOT 2<small>'+(S.eq[1]===selSk?'equipped':'equip')+'</small></button></div><div class="btns" style="margin-top:6px"><button class="btn'+(S.autoSk?' go':'')+'" id="mA">AUTO CAST<small>'+(S.autoSk?'ON':'OFF')+'</small></button><button class="btn gold" id="mSm">SUMMON<small>'+S.tk+' tickets · '+freeLeft()+' free</small></button></div>',false,'nk');
+function skillsM(){fixEq();if(!selSk||!S.sk[selSk])selSk=S.eq.find(Boolean);const cell=id=>{const o=S.sk[id],eq=S.eq.indexOf(id);return '<div class="sc '+(o?'r'+(o.g||0):'lock')+(id===selSk?' pick':'')+'" data-k="'+id+'">'+skImg(id)+(o?'<b>Lv '+o.l+(o.l<10?' · '+o.c+'/'+skNeed(o.l):'')+'</b>':'<b>?</b>')+(eq>=0?'<i class="e">'+(eq+1)+'</i>':'')+'</div>'};
+  const k=SK[selSk],m=skM(selSk),gg=S.sk[selSk].g||0,on=S.eq.indexOf(selSk),free=S.eq.indexOf(null),nEq=S.eq.filter(Boolean).length;
+  let weak=-1;if(on<0&&free<0){weak=0;for(let i=1;i<4;i++)if(skM(S.eq[i])<skM(S.eq[weak]))weak=i}
+  openM('SKILLS','<div class="sgrid">'+SKIDS.map(cell).join('')+'</div><div class="row"><span class="tx" style="color:'+RAR[gg].c+'">'+k.n.toUpperCase()+' · '+RAR[gg].n+'<small>'+k.d(m)+'</small></span><b>'+k.cd+'s</b></div><div class="btns"><button class="btn'+(on>=0?'':' go')+'" id="mE"'+(on>=0&&nEq<2?' disabled':'')+'>'+(on>=0?'REMOVE<small>slot '+(on+1)+' of 4</small>':'EQUIP<small>'+(free>=0?'slot '+(free+1)+' of 4':'replaces '+SK[S.eq[weak]].n)+'</small>')+'</button><button class="btn'+(S.autoEq?' go':'')+'" id="mQ">AUTO EQUIP<small>'+(S.autoEq?'ON · 4 strongest':'OFF')+'</small></button></div><div class="btns" style="margin-top:6px"><button class="btn'+(S.autoSk?' go':'')+'" id="mA">AUTO CAST<small>'+(S.autoSk?'ON':'OFF')+'</small></button><button class="btn gold" id="mSm">SUMMON<small>'+S.tk+' tickets · '+freeLeft()+' free</small></button></div>',false,'nk');
   SH.querySelectorAll('.sc').forEach(c=>{c.onclick=()=>{const id=c.dataset.k;if(!S.sk[id]){toast(SK[id].n+' — get it from Summon','#8fb6ff');return}selSk=id;skillsM()}});
-  const eq=i=>()=>{const o=1-i;if(S.eq[o]===selSk)S.eq[o]=S.eq[i];S.eq[i]=selSk;B.sk[i]=Math.max(B.sk[i],2);hud();save();skillsM()};
-  $('mE0').onclick=eq(0);$('mE1').onclick=eq(1);$('mA').onclick=()=>{S.autoSk=!S.autoSk;hud();save();skillsM()};$('mSm').onclick=summonM}
+  $('mE').onclick=()=>{S.autoEq=false;if(on>=0)S.eq[on]=null;else{const i=free>=0?free:weak;S.eq[i]=selSk;B.sk[i]=Math.max(B.sk[i],2)}hud();save();skillsM()};
+  $('mQ').onclick=()=>{S.autoEq=!S.autoEq;if(S.autoEq)autoEquip();hud();save();skillsM()};
+  $('mA').onclick=()=>{S.autoSk=!S.autoSk;hud();save();skillsM()};$('mSm').onclick=summonM}
 function droneM(){const c=droneCost();openM('DRONE · BOLT','<img alt="" src="'+A.d_0+'" style="display:block;height:84px;margin:4px auto 10px">'+row('Level',S.drone)+row('Laser damage',Math.round(droneMul()*100)+'% ATK')+row('Next level',Math.round((droneMul()+0.1)*100)+'% ATK')+row('Fire rate','every 1.8s')+'<button class="btn gold" id="mU" style="width:100%;margin-top:6px"'+(S.gold<c?' disabled':'')+'>UPGRADE<small>'+fmt(c)+' gold</small></button>',false,'nd');
   $('mU').onclick=()=>{if(S.gold<c)return;S.gold-=c;S.drone++;SFX.lvl();hud();save();droneM()}}
 function crateM(){const c=crateCost(),w=crateW(S.crate),w2=crateW(S.crate+1),t=w.reduce((a,b)=>a+b,0),t2=w2.reduce((a,b)=>a+b,0);let o='';
@@ -555,7 +566,7 @@ async function checkUpdate(){if(location.protocol!=='https:'||!/github\.io$/.tes
     const mk=()=>new Response(new Blob(chunks,{type:'text/html'}),{headers:{'content-type':'text/html; charset=utf-8'}});const c=await caches.open('nl');await c.put('./index.html',mk());await c.put('./',mk());
     try{sessionStorage.setItem('nl_upd',j.v)}catch(e){}$('updt').textContent='Update ready — restarting…';setTimeout(()=>location.reload(),500);return true}catch(e){$('upd').style.display='none';$('lb').style.display=''}}
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
-function start(){$('cimg').src=A.c_0;document.querySelectorAll('img[data-i]').forEach(i=>{i.src=A[i.dataset.i]});
+function start(){if(S.autoEq)autoEquip();$('cimg').src=A.c_0;document.querySelectorAll('img[data-i]').forEach(i=>{i.src=A[i.dataset.i]});
   const u=n=>'url('+A[n]+')',css=document.createElement('style');css.textContent='.slot{border:0;border-radius:0;background:'+u('u_slot')+' center/100% 100% no-repeat;color:#33427f}.slot .l{bottom:5px}'+
    '.pill,#keys{border:0;border-radius:0;height:38px;padding:0 16px 0 14px;background:'+u('u_pill')+' center/100% 100% no-repeat}'+
    '#lv{border:0;border-radius:0;width:50px;height:50px;background:'+u('u_badge')+' center/100% 100% no-repeat}'+
