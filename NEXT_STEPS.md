@@ -65,6 +65,8 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 - v0.22.0 (cerut de Marius): **3 pets în luptă** (`S.peq`, `B.BP`, `syncPets`, `petsFight`, `petsHeal`). Cei din față (`mel`: Pup, Cat, Drake, Turtle) aleargă la monstru, atacă și primesc loviturile (`hitFront`, `frontPet`, monștrii se opresc la ei – `tgtX`); au viață (`petMax` = 50 % HP erou × grad, Turtle ×2), la 0 se retrag 6 s. Owl și Slime stau în spate (Slime vindecă eroul și pets). **Pets fără niveluri**: urcă în grad din dubluri (`petNeed(g)=2(g+1)` copii, +1+grad la fiecare), max Mythic, multiplicator `PG`. **Summon comun** pentru skill-uri erou + dronă + pets (`POOL`), sub fiecare rezultat scrie HERO / DRONE / PET. Summon-ul separat de pets scos.
 - Pets idle: codul folosește `pt_<id>_i0..7` dacă există (pozele 102-107), altfel cadrul 0.
 
+- v0.22.1 (30 nov): pets din față pe rânduri diferite (`petLane`: unul jos, unul mai sus, alternativ), distanțați pe x (`86+j*34`), se opresc în fața monstrului; monștrii nu mai pot fi împinși înapoi (`e.minx`).
+
 **Urmează:**
 1. Marius spune cum se simte mega bossul (mărime, cât de greu e, recompense) și animațiile noi.
 2. Mers 8 cadre și pentru monștrii Lv 2 / Lv 3 (planșe noi, dacă vrea Marius).
