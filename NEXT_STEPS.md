@@ -5,7 +5,7 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 - Aplicația Android: `android-app/` (Capacitor 8, `com.novaloot.game`, pe tot ecranul, deschide adresa de mai sus) – se construiește singură cu `.github/workflows/android.yml` → pagina **Releases** (`NovaLoot-test-N.apk`).
 - Construire joc: `python3 src/build.py X.Y.Z` → `index.html` + `version.json`.
 
-## Notița curentă (30 nov 2026, v0.16.0)
+## Notița curentă (30 nov 2026, v0.25.0)
 **Făcut:**
 - Erou Unit-7 (alergare 8, atac 4, idle 4, înfrângere 4), drona Bolt, lada (4 cadre), fundal Neon City (recolorat pe sectoare).
 - Scrap Bot / Void Crawler Lv 1-3 (Sector 1/2/3, apoi ciclu), boss Warden MK-1.
@@ -84,7 +84,10 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 
 - Decizie Marius (30 nov): **summon fără garanții** (fără pity, fără minim Rare la ×10) – fiecare element are șansă egală (6 skill-uri erou, 6 dronă, 6 pets după 1-10), gradele 45/30/17/6.2/1.5/0.3 %. De păstrat așa.
 
+- v0.25.0 (cerut de Marius): **EVENTS → DAILY CHECK-IN** (`eventsM`, `checkinM`, `S.ci={d,n}`, `ciR`). Pozele #1-#7 ale lui Marius (`tools/art17.py`; originale `art/ci_*.png`; cardurile aveau carouri desenate – scoase în script, „#1” șters de pe banner): banner `ci_bn`, carduri `ci_card` / `ci_card7`, ștampila `ci_ok`, `ci_gem`, `ci_tk`, butoane `ci_b1` / `ci_b0`. Ciclu de 7 zile, o revendicare pe zi (miezul nopții, ora telefonului), zilele sărite NU resetează ciclul; după ziua 7 începe o săptămână nouă. Recompense: Z1 100 gems, Z2 1 tichet, Z3 150 gems, Z4 2 tichete, Z5 200 gems, Z6 3 tichete, Z7 500 gems + 5 tichete. Punct roșu pe EVENTS când e ceva de luat; la CLAIM: ștampila cade pe card + sunet + toast.
+
 **Urmează:**
+1. Marius încearcă DAILY CHECK-IN și spune dacă recompensele sunt ok.
 1. Marius încearcă dungeon-urile: dificultate și recompense (diamante, chei, tichete).
 1. Marius spune cum se simte mega bossul (mărime, cât de greu e, recompense) și animațiile noi.
 2. Mers 8 cadre și pentru monștrii Lv 2 / Lv 3 (planșe noi, dacă vrea Marius).
@@ -100,7 +103,7 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 ## Planșe cerute lui Marius și încă neprimite (cum se taie când vin)
 Toate 1536x1024 dacă nu scrie altfel; personaje/iconițe pe verde, efecte pe negru. Prompturile sunt în chatul din 30 nov (numerotate).
 
-- De discutat cu Marius: ce intră în EVENTS.
+- EVENTS are acum DAILY CHECK-IN; de discutat cu Marius ce alte evenimente mai intră.
 
 ## Cum continui într-un chat nou
 Marius scrie „continuăm Nova Loot”. Claude: atașează repository-ul `mariussima0077-cell/nova-loot` (push), citește `CLAUDE.md` + acest fișier, lucrează în `src/template.html`, construiește cu `python3 src/build.py X.Y.Z`, testează cu `tools/t.py` (scrie capturi; are nevoie de `out/index.html` – vezi calea din script), urcă pe `main`. Pozele noi: copiate în `art/`, tăiate cu un script nou în `tools/` (model: `art4.py`), adăugate în `src/art.json`.

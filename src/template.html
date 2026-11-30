@@ -217,6 +217,7 @@ button:active{transform:scale(.94)}
 .dgres{text-align:center;font:800 26px Rajdhani,sans-serif;letter-spacing:3px;margin:6px 0 10px}
 .htabs{display:flex;gap:4px;margin:0 0 8px}.htb{flex:1;height:34px;border-radius:8px;border:1px solid #2f4f8a;background:#0d1838;color:#8fb6ff;font:600 13px Rajdhani,sans-serif;letter-spacing:1px}.htb.on{background:#123d6b;border-color:#27e0f0;color:#fff;box-shadow:0 0 8px rgba(39,224,240,.45)}
 .sr .who{position:absolute;left:0;right:0;bottom:-13px;text-align:center;font:700 8px Rajdhani,sans-serif;letter-spacing:.5px;text-decoration:none;color:#9fe8ff;text-shadow:0 1px 2px #000}.sr .who.wD{color:#7af3ff}.sr .who.wH{color:#ffe08a}.sr .who.wP{color:#9dff9d}.sres{row-gap:18px;padding-bottom:12px}
+.cibn{display:block;width:100%;aspect-ratio:3/1;border-radius:10px;margin:0 0 8px;box-shadow:0 0 10px rgba(39,224,240,.3)}.cigr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 6px}.cic{position:relative;aspect-ratio:260/370;background:center/100% 100% no-repeat}.cic>b{position:absolute;left:0;right:0;top:9%;height:12%;display:flex;align-items:center;justify-content:center;font:800 12px Rajdhani,sans-serif;letter-spacing:1px;color:#cfe8ff}.cii{position:absolute;left:20%;right:20%;top:28%;bottom:31%;display:flex;align-items:center;justify-content:center}.cii img{max-width:100%;max-height:100%;filter:drop-shadow(0 0 6px rgba(122,243,255,.5))}.cii .cg2,.cii .ct2{position:absolute;max-width:70%;max-height:70%}.cii .cg2{left:0;top:0}.cii .ct2{right:0;bottom:0}.cic>small{position:absolute;left:0;right:0;bottom:11%;height:11%;display:flex;align-items:center;justify-content:center;gap:3px;font:800 13px Rajdhani,sans-serif;color:#fff}.cgv{font-style:normal;color:#7af3ff}.ctv{font-style:normal;color:#e3a6ff}.cic.got{filter:brightness(.6) saturate(.6)}.ciok{position:absolute;left:12%;width:76%;top:50%;transform:translateY(-50%);filter:brightness(1.7) drop-shadow(0 0 6px #3ddc84)}.cic.now{animation:cinow 1.1s ease-in-out infinite}@keyframes cinow{50%{filter:drop-shadow(0 0 9px #7af3ff) brightness(1.2);transform:scale(1.04)}}.cic.pop{animation:cipop .6s ease-out}.cic.pop .ciok{animation:ciok .5s cubic-bezier(.3,1.6,.5,1)}@keyframes cipop{0%{filter:brightness(2.4)}100%{filter:brightness(.6) saturate(.6)}}@keyframes ciok{0%{transform:translateY(-50%) scale(2.4);opacity:0}100%{transform:translateY(-50%) scale(1);opacity:1}}.ci7{display:flex;gap:8px;align-items:center}.ci7 .c7{flex:0 0 44%;aspect-ratio:320/427}.c7>b{top:12%;height:10%;font-size:14px;color:#ffd36b}.c7 .cii{top:27%;bottom:34%;left:18%;right:18%}.c7>small{bottom:17%;height:10%;font-size:13px}.cisd{flex:1;display:flex;flex-direction:column;align-items:stretch;text-align:center}.cisd>b{font:800 20px Rajdhani,sans-serif;letter-spacing:2px;color:#ffd36b}.cisd>small{font:600 12px Rajdhani,sans-serif;color:#8fb6ff;margin:2px 0 8px}.cib{height:52px;border:0;background:center/100% 100% no-repeat transparent;font:800 18px Rajdhani,sans-serif;letter-spacing:2px;color:#8a93b8}.cib.on{color:#fff;text-shadow:0 2px 0 #053;animation:hint 1s ease-in-out infinite}
 </style>
 </head>
 <body>
@@ -568,7 +569,7 @@ function hud(){ST=stats();$('lvn').textContent=S.lvl;$('pwn').textContent=fmt(ST
   const boss=S.stage%5===4;let p='';for(let i=0;i<5;i++)p+='<i class="'+(i<B.wave?'on ':'')+(boss&&i===4?'boss':'')+'"></i>';$('pips').innerHTML=p;
   $('bcs').textContent='Lv '+S.crate;$('bc').classList.toggle('can',S.crate<CMAX&&S.gold>=crateCost());$('nh').classList.toggle('dot',UL('d')&&S.drone<DMAX&&S.core>=droneCost());
   const ba=$('ba');ba.classList.toggle('lock',S.lvl<5);ba.classList.toggle('on',S.auto&&S.lvl>=5);$('bas').textContent=S.lvl<5?'hero Lv 5':(S.auto?'ON':'OFF');
-  fixEq();for(let i=0;i<4;i++){const b=$('sk'+i),im=b.firstElementChild,id=S.eq[i]||'';b.classList.toggle('none',!id);if(im.dataset.k!==id){im.dataset.k=id;if(id){const ic=skIcon(id);im.src=ic.src;im.style.filter=ic.f;b.setAttribute('aria-label',SK[id].n)}else{im.src=A.u_round||A.i_nova;im.style.filter=''}}}$('ns').classList.toggle('dot',freeLeft()>0);
+  fixEq();for(let i=0;i<4;i++){const b=$('sk'+i),im=b.firstElementChild,id=S.eq[i]||'';b.classList.toggle('none',!id);if(im.dataset.k!==id){im.dataset.k=id;if(id){const ic=skIcon(id);im.src=ic.src;im.style.filter=ic.f;b.setAttribute('aria-label',SK[id].n)}else{im.src=A.u_round||A.i_nova;im.style.filter=''}}}$('ns').classList.toggle('dot',freeLeft()>0);$('nb').classList.toggle('dot',ciCan());
   $('spd').textContent=S.spd>1?'×1.5':'×1';$('spd').classList.toggle('on',S.spd>1);$('ask').classList.toggle('on',S.autoSk);$('tap').classList.toggle('hint',!S.seen)}
 function gear(popId){const mk=ids=>ids.map(id=>{const it=S.gear[id];if(!it)return '<div class="slot" data-s="'+id+'"><img class="gi e" alt="" src="'+A['g_'+id+'_0']+'"></div>';return '<div class="slot r'+it.r+(popId===id?' pop':'')+'" data-s="'+id+'"><img class="gi" alt="" src="'+A['g_'+id+'_'+it.r]+'"><span class="l">Lv '+it.l+'</span></div>'}).join('');
   $('gl').innerHTML=mk(['helmet','armor','boots','core']);$('gr').innerHTML=mk(['blaster','gloves','visor','chip'])}
@@ -612,7 +613,31 @@ for(let i=0;i<4;i++)$('sk'+i).onclick=()=>{if(!S.eq[i]){skillsM();return}cast(i)
 setInterval(()=>{for(let i=0;i<4;i++){const b=$('sk'+i),w=B.sk[i]>0&&!!S.eq[i];b.classList.toggle('wait',w);if(w)b.lastElementChild.textContent=Math.ceil(B.sk[i])}},120);
 const hTabs=c=>'<div class="htabs">'+[['h','HERO'],['d','DRONE'],['p','PETS']].map(t=>'<button class="htb'+(t[0]===c?' on':'')+'" data-h="'+t[0]+'">'+(t[0]!=='h'&&!UL(t[0])?'&#128274; ':'')+t[1]+(t[0]==='d'&&S.drone<DMAX&&S.core>=droneCost()?' •':'')+'</button>').join('')+'</div>';
 function htWire(){SH.querySelectorAll('.htb').forEach(b=>{b.onclick=()=>b.dataset.h!=='h'&&!UL(b.dataset.h)?lockMsg(b.dataset.h):({h:heroM,d:droneM,p:petsM})[b.dataset.h]()})}
-function eventsM(){openM('EVENTS','<div style="text-align:center;padding:26px 8px"><div style="font-size:20px;color:#7af3ff;letter-spacing:2px">COMING SOON</div><div class="note" style="margin-top:10px">Limited-time events with special rewards will open here.</div></div>',false,'nb')}
+/* v0.25.0: EVENTS + DAILY CHECK-IN (S.ci={d:ziua locală a ultimei revendicări,n:zile luate în ciclu 0-7}) */
+function ciDay(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function ciS(){if(!S.ci||typeof S.ci!=='object')S.ci={d:'',n:0};return S.ci}
+function ciCan(){return ciS().d!==ciDay()}
+function ciN(){const c=ciS();return c.n>=7&&ciCan()?0:Math.min(7,c.n)}
+function ciR(i){return [[100,0],[0,1],[150,0],[0,2],[200,0],[0,3],[500,5]][i]}
+function ciLeft(){const d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1),s=Math.max(0,Math.floor((m-d)/1000));return Math.floor(s/3600)+'h '+String(Math.floor(s/60)%60).padStart(2,'0')+'m'}
+function eventsM(){const can=ciCan(),n=ciN();
+  openM('EVENTS','<button class="dgc" id="mCI" style="border-color:#27e0f0">'+(A.ci_bn?'<img alt="" src="'+A.ci_bn+'">':'<span class="dgcp" style="color:#7af3ff">DAILY CHECK-IN</span>')+'<span class="dgcn'+(can?' on':'')+'">'+(can?'CLAIM DAY '+(n+1):'DONE TODAY')+'</span></button><div class="note">More limited-time events will open here.</div>',false,'nb');
+  $('mCI').onclick=()=>{SFX.click();checkinM()}}
+function checkinM(pop){const n=ciN(),can=ciCan();
+  const ic=(k,c)=>'<img alt="" class="'+c+'" src="'+A[k]+'">';
+  const card=i=>{const r=ciR(i),st=i<n?' got':(i===n&&can?' now':'');
+    const icons=r[0]&&r[1]?ic('ci_gem','cg2')+ic('ci_tk','ct2'):r[0]?ic('ci_gem','cg'):ic('ci_tk','ct');
+    const amt=(r[0]?'<i class="cgv">'+r[0]+'</i>':'')+(r[0]&&r[1]?' + ':'')+(r[1]?'<i class="ctv">×'+r[1]+'</i>':'');
+    return '<div class="cic'+(i===6?' c7':'')+st+(i===pop?' pop':'')+'" style="background-image:url('+(i===6?A.ci_card7:A.ci_card)+')"><b>DAY '+(i+1)+'</b><span class="cii">'+icons+'</span><small>'+amt+'</small>'+(i<n?'<img alt="" class="ciok" src="'+A.ci_ok+'">':'')+'</div>'};
+  openM('DAILY CHECK-IN',(A.ci_bn?'<img alt="" class="cibn" src="'+A.ci_bn+'">':'')+
+   '<div class="cigr">'+[0,1,2,3,4,5].map(card).join('')+'</div>'+
+   '<div class="ci7">'+card(6)+'<div class="cisd"><b>DAY '+Math.min(7,n+(can?1:0))+' / 7</b><small>'+(can?'Your reward is ready!':'Next reward in '+ciLeft())+'</small>'+
+   '<button class="cib'+(can?' on':'')+'" id="mCl"'+(can?'':' disabled')+' style="background-image:url('+(can?A.ci_b1:A.ci_b0)+')">'+(can?'CLAIM':'CLAIMED')+'</button>'+
+   '<button class="btn" id="mBk" style="width:100%;margin-top:6px">BACK<small>events</small></button></div></div>'+
+   '<div class="note">Check in once a day. Day 7 gives the big reward, then a new week starts. Rewards reset at midnight.</div>',false,'nb');
+  $('mBk').onclick=eventsM;
+  $('mCl').onclick=()=>{if(!ciCan())return;const c=ciS();if(c.n>=7)c.n=0;const r=ciR(c.n);S.gems+=r[0];S.tk+=r[1];c.n++;c.d=ciDay();
+    SFX.rare();SFX.coin();toast('DAY '+c.n+' CLAIMED  '+(r[0]?'+'+r[0]+' gems  ':'')+(r[1]?'+'+r[1]+' tickets':''),'#3ddc84');save();hud();checkinM(c.n-1)}}
 /* v0.24.0: deblocări + tutorial */
 const ulQ=[];
 function lockMsg(k){toast(ULS[k].n+' unlocks after stage '+ULS[k].at,'#ffb02e')}
