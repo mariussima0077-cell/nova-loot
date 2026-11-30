@@ -62,6 +62,9 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 
 - v0.21.1 (30 nov): poza 101 în joc (`tools/art14.py`, `art/navicons2.png`): iconițele `n_events`, `n_dungeons` în bara de jos.
 
+- v0.22.0 (cerut de Marius): **3 pets în luptă** (`S.peq`, `B.BP`, `syncPets`, `petsFight`, `petsHeal`). Cei din față (`mel`: Pup, Cat, Drake, Turtle) aleargă la monstru, atacă și primesc loviturile (`hitFront`, `frontPet`, monștrii se opresc la ei – `tgtX`); au viață (`petMax` = 50 % HP erou × grad, Turtle ×2), la 0 se retrag 6 s. Owl și Slime stau în spate (Slime vindecă eroul și pets). **Pets fără niveluri**: urcă în grad din dubluri (`petNeed(g)=2(g+1)` copii, +1+grad la fiecare), max Mythic, multiplicator `PG`. **Summon comun** pentru skill-uri erou + dronă + pets (`POOL`), sub fiecare rezultat scrie HERO / DRONE / PET. Summon-ul separat de pets scos.
+- Pets idle: codul folosește `pt_<id>_i0..7` dacă există (pozele 102-107), altfel cadrul 0.
+
 **Urmează:**
 1. Marius spune cum se simte mega bossul (mărime, cât de greu e, recompense) și animațiile noi.
 2. Mers 8 cadre și pentru monștrii Lv 2 / Lv 3 (planșe noi, dacă vrea Marius).
@@ -77,7 +80,8 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 ## Planșe cerute lui Marius și încă neprimite (cum se taie când vin)
 Toate 1536x1024 dacă nu scrie altfel; personaje/iconițe pe verde, efecte pe negru. Prompturile sunt în chatul din 30 nov (numerotate).
 
-- Nimic cerut acum. De discutat cu Marius: ce intră în DUNGEONS și EVENTS.
+- **102-107 – idle 8 cadre pentru pets** (pup, cat, owl, drake, slime, turtle), 4×2, pe verde, 1536x1024 → `pt_<id>_i0..7` (tăiate ca în `art13.py`, aceeași cutie / scară ca planșa de mers).
+- De discutat cu Marius: ce intră în DUNGEONS și EVENTS.
 
 ## Cum continui într-un chat nou
 Marius scrie „continuăm Nova Loot”. Claude: atașează repository-ul `mariussima0077-cell/nova-loot` (push), citește `CLAUDE.md` + acest fișier, lucrează în `src/template.html`, construiește cu `python3 src/build.py X.Y.Z`, testează cu `tools/t.py` (scrie capturi; are nevoie de `out/index.html` – vezi calea din script), urcă pe `main`. Pozele noi: copiate în `art/`, tăiate cu un script nou în `tools/` (model: `art4.py`), adăugate în `src/art.json`.
