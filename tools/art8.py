@@ -25,7 +25,7 @@ def pack(items,hout,mh):
         c=Image.new('RGBA',(2*half,mh),(0,0,0,0)); c.paste(im,(int(round(half-an[n])),mh-im.height)); A[n]=uri(c,h=240)
 hgt=lambda fr:max(f['img'].shape[0] for f in fr)
 SETS=[('s2_','scrap2.png','scrap2_walk8.png'),('s3_','scrap3.png','scrap3_walk8.png'),('v2_','crawler2.png','crawler2_walk8.png'),('v3_','crawler3.png','crawler3_walk8.png')]
-ATK=[('s_','scrap.png','scrap_atk8.png'),('s2_','scrap2.png','scrap2_atk8.png'),('s3_','scrap3.png','scrap3_atk8.png'),('v_','crawler.png','crawler_atk8.png')]
+ATK=[('s_','scrap.png','scrap_atk8.png'),('s2_','scrap2.png','scrap2_atk8.png'),('s3_','scrap3.png','scrap3_atk8.png'),('v_','crawler.png','crawler_atk8.png'),('v2_','crawler2.png','crawler2_atk8.png'),('v3_','crawler3.png','crawler3_atk8.png')]
 S=[]
 for pre,fo,fn in SETS:
     o=frames(D+'/'+fo,8,4); fr=frames(D+'/'+fn,8,4)
