@@ -44,6 +44,9 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 
 - v0.16.0 (30 nov): **pozele 64-71 în joc** (`tools/art9.py`; originale `art/boss1/2/3.png`, `bg2.png`, `bg3.png`, `nova8.png`, `od8.png`, `idle8.png`). Warden MK-1 / MK-2 / MK-3 cu 8 cadre (`b_0..7`, `b2_*`, `b3_*`: idle ×4, charge, fire, hurt la critică, destroyed care cade la moarte), nivelul după sector ca la monștri; MK-2 trage cu laser cyan. Fundaluri proprii: Sector 1 Neon City, Sector 2 Industrial Zone (`bg2_far/near`), Sector 3 Alien Hive (`bg3_far/near`), apoi ciclu – fără recolorare din cod (`bgFor(10+sec%3)`). Plasma Nova 8 cadre (`nv0..7`), Overdrive 8 cadre (`od0..7`), erou idle 8 cadre (`h_idle0..7`).
 
+- v0.17.0 (30 nov, cerut de Marius): **DRONE CORES** – resursă nouă (`S.core`, start 10; salvările vechi primesc 10 + 3 × nivelul dronei). Drona se upgradează DOAR cu cores (cost `3+floor(lv*0.9)`), nu cu aur. Câștig: +2 la fiecare stage, +5 boss Warden, +15 Titan. Max Lv 50.
+- v0.17.0: **formele dronei** (`DFORM`): BOLT Lv 1, HORNET Lv 10, RAPTOR Lv 20, PHANTOM Lv 30, SENTINEL Lv 40. Fiecare formă: +15 % damage, trage mai des (1.8 → 1.6 → 1.4 → 1.2 → 1.0 s), +4 % mărime. Butonul devine verde EVOLVE la pragul formei. Pagina DRONES: bandă cu cele 5 forme. Sprite-urile: `d1_0..7` / `df1_0..7` (HORNET) … `d4_*` / `df4_*` (SENTINEL); până vin pozele, codul folosește forma anterioară (`dPre()`).
+
 **Urmează:**
 1. Marius spune cum se simte mega bossul (mărime, cât de greu e, recompense) și animațiile noi.
 2. Mers 8 cadre și pentru monștrii Lv 2 / Lv 3 (planșe noi, dacă vrea Marius).
@@ -60,6 +63,11 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 Toate 1536x1024 dacă nu scrie altfel; personaje/iconițe pe verde, efecte pe negru. Prompturile sunt în chatul din 30 nov (numerotate).
 
 - **72 / 73 / 74 – Titan MK-1 / MK-2 / MK-3 mers 8 cadre** (4×2, pe verde; prompturi date 30 nov, referințe numerotate) → `mb1_w0..7`, `mb2_w*`, `mb3_w*`. Acum mega bossul intră alunecând cu cadrele de idle; de folosit mersul cât timp `e.x-hx>e.range` sau `B.mode==='advance'`. Taie cu `frames()` + `pack(...,'feet')`, același canvas ca `mb*_0`.
+
+- **75 – iconița Drone Core** (1024x1024, pe verde) → `i_core`; de pus în pagina DRONES și în toast-uri în loc de textul „cores”.
+- **76 – cele 5 forme ale dronei una lângă alta** (1536x1024, pe verde) – doar referință de design pentru 77-84, nu intră în joc.
+- **77/78 HORNET plutire / tras, 79/80 RAPTOR, 81/82 PHANTOM, 83/84 SENTINEL** (1536x1024, 4×2 = 8 cadre, pe verde, ca `drone_hover.png` / `drone_fire.png`) → `d1_0..7` + `df1_0..7` … `d4_*` / `df4_*`. Taie ca în `art4.py` (cutie comună pe planșă, h=150).
+- **85 – efect EVOLVE al dronei** (1536x1024, 4×2, pe negru) → `ev0..7`, de pus la evoluție.
 
 ## Cum continui într-un chat nou
 Marius scrie „continuăm Nova Loot”. Claude: atașează repository-ul `mariussima0077-cell/nova-loot` (push), citește `CLAUDE.md` + acest fișier, lucrează în `src/template.html`, construiește cu `python3 src/build.py X.Y.Z`, testează cu `tools/t.py` (scrie capturi; are nevoie de `out/index.html` – vezi calea din script), urcă pe `main`. Pozele noi: copiate în `art/`, tăiate cu un script nou în `tools/` (model: `art4.py`), adăugate în `src/art.json`.
