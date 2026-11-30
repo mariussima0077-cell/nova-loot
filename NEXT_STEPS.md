@@ -5,7 +5,7 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 - Aplicația Android: `android-app/` (Capacitor 8, `com.novaloot.game`, pe tot ecranul, deschide adresa de mai sus) – se construiește singură cu `.github/workflows/android.yml` → pagina **Releases** (`NovaLoot-test-N.apk`).
 - Construire joc: `python3 src/build.py X.Y.Z` → `index.html` + `version.json`.
 
-## Notița curentă (30 nov 2026, v0.13.0)
+## Notița curentă (30 nov 2026, v0.13.1)
 **Făcut:**
 - Erou Unit-7 (alergare 8, atac 4, idle 4, înfrângere 4), drona Bolt, lada (4 cadre), fundal Neon City (recolorat pe sectoare).
 - Scrap Bot / Void Crawler Lv 1-3 (Sector 1/2/3, apoi ciclu), boss Warden MK-1.
@@ -32,8 +32,10 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 - v0.13.0 (30 nov): **pagina SUMMON refăcută cu animații** (pozele 50-53, `tools/art7.py`; originale `art/summon2.png`, `portal_burst.png`, `capsule.png`, `reveal.png`). Scena portalului `sm_bg` cu vârtej care se rotește (`sm_p1`, `sm_p2`); la summon: vârtejul accelerează → explozia portalului `sm_p0..7` + flash + scuturare → capsulele `sm_c0..7` ies pe rând și se deschid → skill-ul apare cu lumina gradului (`sm_r0..3` recolorate cu `hue-rotate` pe grad, `sm_g0..3` aurii la Legendary) → numele celui mai bun skill + butoanele SKILLS / AGAIN. TAP TO SKIP sare animația. Codul: `smStage()`, `doSummon()`, `smTok` (orice altă fereastră oprește animația). Fereastra e blocată cât timp rulează.
 - v0.13.0: **portretul mare al eroului** (poza 31, `art/hero_portrait.png` → `h_port`) în pagina Hero.
 
+- v0.13.1 (30 nov): pozele 54, 55, 56 în joc (`tools/art8.py`): mers 8 cadre pentru Scrap Bot Lv 2, Scrap Bot Lv 3 și Void Crawler Lv 2. Poza 57 (Void Crawler Lv 3) primită a fost greșită (doar 4 cadre de mers + atac/hurt) – nefolosită, de refăcut. Codul e pregătit pentru atac cu 8 cadre (`P+'atk0..7'`, folosit singur dacă există `atk7`).
+
 **Urmează:**
-0. Pozele 54-57 (mers 8 cadre monștri Lv 2 / Lv 3) – prompturi date; se taie ca în `tools/art6.py`.
+0. Marius reface 57 și face 58-63 (atac 8 cadre pentru cei 6 monștri); se taie cu `frames()` + `pack()` ca în `tools/art8.py` (ancoră `feet`, același canvas ca planșa veche) → `s_atk0..7`, `s2_*`, `s3_*`, `v_*`, `v2_*`, `v3_*`.
 1. Marius spune cum se simte mega bossul (mărime, cât de greu e, recompense) și animațiile noi.
 2. Mers 8 cadre și pentru monștrii Lv 2 / Lv 3 (planșe noi, dacă vrea Marius).
 3. Muzică de fundal: trebuie un fișier audio.
@@ -41,13 +43,14 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 5. Pentru Google Play mai târziu: cheie de semnare nouă + secretele GitHub, cont Play, fișă magazin.
 
 **Lipsesc poze:**
-- 54-57 (mers 8 cadre Scrap Bot / Void Crawler Lv 2 și Lv 3).
+- 57 (refăcut), 58-63 (atac 8 cadre monștri).
 - Opțional: mers 8 cadre pentru Scrap Bot / Void Crawler Lv 2 și Lv 3, atac monștri cu mai multe cadre (acum 2), boss Warden Lv 2/3, fundaluri diferite pe sector.
 - Skill-urile Shock și Surge (dacă rămân în joc) folosesc încă efectele Nova / Overdrive.
 
 ## Planșe cerute lui Marius și încă neprimite (cum se taie când vin)
 Toate 1536x1024 dacă nu scrie altfel; personaje/iconițe pe verde, efecte pe negru. Prompturile sunt în chatul din 30 nov (numerotate).
-- **54 / 55 – Scrap Bot Lv 2 / Lv 3 mers 8 cadre**, **56 / 57 – Void Crawler Lv 2 / Lv 3 mers 8 cadre** (4×2, pe verde) → `s2_walk0..7`, `s3_*`, `v2_*`, `v3_*` (taie ca în `tools/art6.py`; codul le folosește singur).
+- **57 – Void Crawler Lv 3 mers 8 cadre** (refăcut) → `v3_walk0..7` (adaugă setul în `tools/art8.py`).
+- **58 / 59 / 60 – Scrap Bot Lv 1 / 2 / 3 atac 8 cadre**, **61 / 62 / 63 – Void Crawler Lv 1 / 2 / 3 atac 8 cadre** (4×2, pe verde) → `*_atk0..7`.
 - Opțional: boss Lv 2 / Lv 3 (aceeași planșă 3×2 ca `art/boss.png`), fundaluri pe sector.
 
 ## Cum continui într-un chat nou

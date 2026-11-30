@@ -413,7 +413,7 @@ function draw(){const p=PAL[Math.floor(S.stage/10)%PAL.length];cx.setTransform(D
   /* enemy */
   if(e){const y=eY(e);
     if(e.type!=='boss'){const P=(e.type==='tank'?'v':'s')+(e.tier?e.tier+1:'')+'_',eh=(e.type==='tank'?84:98)*U;shadow(e.x,(e.type==='tank'?44:30)*U);let f;
-      if(e.dead)f='down';else if(e.hurt>0)f='hurt';else if(e.aT>0)f=e.aT>0.17?'atk0':'atk1';else if(e.x-hx>e.range||B.mode==='advance')f='walk'+(IM[P+'walk7']?Math.floor(e.at*14)%8:Math.floor(e.at*8)%4);else f='walk0';
+      if(e.dead)f='down';else if(e.hurt>0)f='hurt';else if(e.aT>0)f=IM[P+'atk7']?'atk'+Math.min(7,Math.floor((1-e.aT/0.32)*8)):e.aT>0.17?'atk0':'atk1';else if(e.x-hx>e.range||B.mode==='advance')f='walk'+(IM[P+'walk7']?Math.floor(e.at*14)%8:Math.floor(e.at*8)%4);else f='walk0';
       spr(P+f,e.x+(e.hurt>0&&!e.dead?5*U:0),G+3*U,eh,false,e.dead?Math.min(1,e.dt/0.35):1)}
     else if(e.mega){const P='mb'+(e.tier+1)+'_',mh=205*U;shadow(e.x,74*U);
       const fr=e.dead?7:e.hb>0?6:e.aT>0.1?5:(B.mode==='fight'&&e.cd<0.4&&e.x-hx<=e.range+2)?4:Math.floor(B.t*6)%4;
