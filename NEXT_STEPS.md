@@ -52,6 +52,9 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 - v0.18.0 (30 nov): **pozele 75, 77-85 în joc** (`tools/art11.py`; originale `art/hornet|raptor|phantom|sentinel_hover|fire.png`, `drone_evolve.png`, `core_icon.png`): formele HORNET/RAPTOR/PHANTOM/SENTINEL (`d1..d4_0..7`, `df1..df4_0..7`), mărimea pe formă `DSZ`, gura de foc `DMZ` (laserul pleacă din tun), efect EVOLVE `ev0..7` (în luptă pe dronă + în pagina DRONES), iconița `i_core` lângă cores.
 - v0.19.0 (30 nov, cerut de Marius): **skill-uri de DRONĂ** – în același `SK` cu `dr:1`: Ion Barrage, EMP Burst, Seeker Mines, Nano Repair, Guardian Field, Overclock Link. Același summon (`ALLSK`), grade până la **Mythic** (skill-urile eroului rămân max Legendary, `HMAX=4`; șanse 45/30/17/6.2/1.5/0.3). Se echipează DOAR din pagina DRONES: 3 sloturi `S.deq`, AUTO EQUIP pe grad (`S.dautoEq`, `dAutoEquip()`), drona le folosește singură (`dcast`, `B.dsk`). Toți jucătorii primesc Ion Barrage Common. Iconițele și efectele sunt provizorii (iconițe recolorate, efecte Nova/Repair/Shield/Overdrive recolorate) până vin pozele 86-92.
 
+- v0.20.0 (30 nov): **pozele 86-92 în joc** (`tools/art12.py`): iconițe `sk_ion/emp/mines/nano/guard/link`; Ion Barrage = proiectile `io_b*` + scânteie `io_s*`; EMP `em0..7`; Seeker Mines `mn_b*` + explozie `mn_x*`; Nano Repair `nr0..7`; Guardian Field `gf0..7` (construire / buclă / spargere); Overclock Link `lk0..7`.
+- v0.20.0 (cerut de Marius): **lada** – rate mai grele (Epic de la Lv 3, Legendary de la Lv 8, Mythic de la Lv 15 foarte rar), max Lv 30 (`CMAX`), cost ×1.5/nivel. **Grade echipament** mai diferite: multiplicatori 1 / 1.6 / 2.6 / 4.2 / 6.8 / 11, bonus crit/viteză crește cu gradul la pătrat. **Erou max Lv 200** (`HLMAX`, XP `30·1.12^(l-1)·(1+0.05l)`). **Dronă max Lv 200**, forme la 1/40/80/120/170, cost `2+floor(lv·0.35)` cores, damage `0.3+0.04·(lv-1)` × formă; cores: +3 stage, +8 boss, +25 Titan. **Valuri cu 2-4 monștri deodată** (`B.pack`, HP ×0.8 pentru cei din spate, bossii singuri); Plasma Nova / Orbital lovesc și grupul (`aoe`).
+
 **Urmează:**
 1. Marius spune cum se simte mega bossul (mărime, cât de greu e, recompense) și animațiile noi.
 2. Mers 8 cadre și pentru monștrii Lv 2 / Lv 3 (planșe noi, dacă vrea Marius).
@@ -67,8 +70,7 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 ## Planșe cerute lui Marius și încă neprimite (cum se taie când vin)
 Toate 1536x1024 dacă nu scrie altfel; personaje/iconițe pe verde, efecte pe negru. Prompturile sunt în chatul din 30 nov (numerotate).
 
-- **86 – iconițele celor 6 skill-uri de dronă** (1536x1024, 3×2, pe verde) → `sk_ion`, `sk_emp`, `sk_mines`, `sk_nano`, `sk_guard`, `sk_link` (codul le folosește singur prin `skIcon`).
-- **87 Ion Barrage** (proiectil + scânteie, pe negru), **88 EMP Burst** (8 cadre, negru), **89 Seeker Mines** (rachetă mică 4 + explozie 4, negru), **90 Nano Repair** (8, negru), **91 Guardian Field** (8, negru), **92 Overclock Link** (8, negru) – de legat în `dcast` și în desenare (acum provizorii).
+- Nimic cerut acum.
 
 ## Cum continui într-un chat nou
 Marius scrie „continuăm Nova Loot”. Claude: atașează repository-ul `mariussima0077-cell/nova-loot` (push), citește `CLAUDE.md` + acest fișier, lucrează în `src/template.html`, construiește cu `python3 src/build.py X.Y.Z`, testează cu `tools/t.py` (scrie capturi; are nevoie de `out/index.html` – vezi calea din script), urcă pe `main`. Pozele noi: copiate în `art/`, tăiate cu un script nou în `tools/` (model: `art4.py`), adăugate în `src/art.json`.
