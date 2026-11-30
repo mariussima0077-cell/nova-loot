@@ -30,6 +30,7 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 - v0.12.0: **MEGA BOSS Titan MK-1/2/3** (`mb1_0..7`, `mb2_*`, `mb3_*`: idle ×4, charge, fire, hurt, destroyed). Apare la ultimul val din stage X-10 (sfârșitul sectorului), nivelul = nivelul sectorului (Sector 1 → MK-1, 2 → MK-2, 3 → MK-3, apoi ciclu). În cod: `e.mega` (tipul rămâne `'boss'`), HP ×13, atac ×2.1, aur ×24, recompensă +15 keys, +30 gems, +6 tichete; trage cu laser de la distanță ca Warden, la moarte rămâne epava + 4 explozii. Warden MK-1 rămâne bossul de la X-5.
 
 **Urmează:**
+0. **Remake pagina SUMMON cu animații** când vin pozele 50-53 (vezi jos).
 1. Marius spune cum se simte mega bossul (mărime, cât de greu e, recompense) și animațiile noi.
 2. Mers 8 cadre și pentru monștrii Lv 2 / Lv 3 (planșe noi, dacă vrea Marius).
 3. Muzică de fundal: trebuie un fișier audio.
@@ -44,6 +45,12 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 ## Planșe cerute lui Marius și încă neprimite (cum se taie când vin)
 Toate 1536x1024 dacă nu scrie altfel; personaje/iconițe pe verde, efecte pe negru. Prompturile sunt în chatul din 30 nov (numerotate).
 - **31 – portret mare erou** 1024×1536 pe verde → `h_port` în `heroM()`.
+- **Remake pagina SUMMON (cerut de Marius 30 nov, prompturi date în chat):** portalul rămâne sus, la summon pornește animația portalului, apoi capsulele ies pe rând, se deschid și arată skill-ul cu lumina gradului (Legendary = explozie aurie).
+  - **50 – scena portalului** fără iconițe, poză plină 1536x1024 → `sm_bg` (în locul `summon_bn`).
+  - **51 – explozia portalului** pe negru, 4×2 (8 cadre) → `sm_p0..7`, peste portal, blend `lighter`/`screen`.
+  - **52 – capsula de skill** pe verde, 4×2 (8 cadre: închisă → deschisă) → `sm_c0..7`.
+  - **53 – lumina de reveal** pe negru, 4×2: rândul 1 = 4 cadre cyan (recolorate din cod pe grad), rândul 2 = 4 cadre aurii (Legendary) → `sm_r0..3`, `sm_g0..3`.
+- **54 / 55 – Scrap Bot Lv 2 / Lv 3 mers 8 cadre**, **56 / 57 – Void Crawler Lv 2 / Lv 3 mers 8 cadre** (4×2, pe verde) → `s2_walk0..7`, `s3_*`, `v2_*`, `v3_*` (taie ca în `tools/art6.py`; codul le folosește singur).
 - Opțional: boss Lv 2 / Lv 3 (aceeași planșă 3×2 ca `art/boss.png`), fundaluri pe sector.
 
 ## Cum continui într-un chat nou
