@@ -5,7 +5,7 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 - Aplicația Android: `android-app/` (Capacitor 8, `com.novaloot.game`, pe tot ecranul, deschide adresa de mai sus) – se construiește singură cu `.github/workflows/android.yml` → pagina **Releases** (`NovaLoot-test-N.apk`).
 - Construire joc: `python3 src/build.py X.Y.Z` → `index.html` + `version.json`.
 
-## Notița curentă (30 nov 2026, v0.14.0)
+## Notița curentă (30 nov 2026, v0.15.0)
 **Făcut:**
 - Erou Unit-7 (alergare 8, atac 4, idle 4, înfrângere 4), drona Bolt, lada (4 cadre), fundal Neon City (recolorat pe sectoare).
 - Scrap Bot / Void Crawler Lv 1-3 (Sector 1/2/3, apoi ciclu), boss Warden MK-1.
@@ -36,8 +36,10 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 
 - v0.14.0 (30 nov, cerut de Marius): **4 skill-uri echipate deodată** (`S.eq` = 4 sloturi, pot fi `null`; `B.sk` = 4 cooldown-uri; 4 butoane `sk0..sk3` în luptă, 46 px) și **AUTO EQUIP** (`S.autoEq`, pornit implicit și pentru salvările vechi): echipează singur cele 4 cele mai tari skill-uri după `skM()` (grad × nivel) la pornire și după fiecare summon (`autoEquip()`). Pagina SKILLS: EQUIP / REMOVE (pune în primul slot liber sau înlocuiește cel mai slab; oprește AUTO EQUIP), AUTO EQUIP ON/OFF, AUTO CAST, SUMMON. `fixEq()` curăță sloturile greșite.
 
+- v0.15.0 (30 nov): pozele 57, 58, 59, 60, 61 în joc (`tools/art8.py`, listele `SETS` și `ATK`): Void Crawler Lv 3 mers 8 cadre; **atac 8 cadre** pentru Scrap Bot Lv 1 / 2 / 3 și Void Crawler Lv 1. Atacul monștrilor durează 0.48 s, iar lovitura cade pe erou când gheara / gura ajunge la el (`e.pend`, la `e.aT<=0.2`), nu la început. Poza 62 primită (Void Crawler Lv 2 atac) e alt monstru decât cel din joc – nefolosită.
+
 **Urmează:**
-0. Marius reface 57 și face 58-63 (atac 8 cadre pentru cei 6 monștri); se taie cu `frames()` + `pack()` ca în `tools/art8.py` (ancoră `feet`, același canvas ca planșa veche) → `s_atk0..7`, `s2_*`, `s3_*`, `v_*`, `v2_*`, `v3_*`.
+0. Marius reface 62 și face 63 (atac 8 cadre Void Crawler Lv 2 / Lv 3) → adaugă în `ATK` din `tools/art8.py`.
 1. Marius spune cum se simte mega bossul (mărime, cât de greu e, recompense) și animațiile noi.
 2. Mers 8 cadre și pentru monștrii Lv 2 / Lv 3 (planșe noi, dacă vrea Marius).
 3. Muzică de fundal: trebuie un fișier audio.
@@ -45,14 +47,13 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 5. Pentru Google Play mai târziu: cheie de semnare nouă + secretele GitHub, cont Play, fișă magazin.
 
 **Lipsesc poze:**
-- 57 (refăcut), 58-63 (atac 8 cadre monștri).
+- 62 (refăcut) și 63 (atac 8 cadre Void Crawler Lv 2 / Lv 3).
 - Opțional: mers 8 cadre pentru Scrap Bot / Void Crawler Lv 2 și Lv 3, atac monștri cu mai multe cadre (acum 2), boss Warden Lv 2/3, fundaluri diferite pe sector.
 - Skill-urile Shock și Surge (dacă rămân în joc) folosesc încă efectele Nova / Overdrive.
 
 ## Planșe cerute lui Marius și încă neprimite (cum se taie când vin)
 Toate 1536x1024 dacă nu scrie altfel; personaje/iconițe pe verde, efecte pe negru. Prompturile sunt în chatul din 30 nov (numerotate).
-- **57 – Void Crawler Lv 3 mers 8 cadre** (refăcut) → `v3_walk0..7` (adaugă setul în `tools/art8.py`).
-- **58 / 59 / 60 – Scrap Bot Lv 1 / 2 / 3 atac 8 cadre**, **61 / 62 / 63 – Void Crawler Lv 1 / 2 / 3 atac 8 cadre** (4×2, pe verde) → `*_atk0..7`.
+- **62 / 63 – Void Crawler Lv 2 / Lv 3 atac 8 cadre** (4×2, pe verde) → `v2_atk0..7`, `v3_atk0..7`.
 - Opțional: boss Lv 2 / Lv 3 (aceeași planșă 3×2 ca `art/boss.png`), fundaluri pe sector.
 
 ## Cum continui într-un chat nou
