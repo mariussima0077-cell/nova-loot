@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#050816">
 <link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Nova Loot"><link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="icon" href="icons/icon-192.png">
 <title>Nova Loot</title>
 <style>
@@ -290,7 +291,7 @@ const skIcon=id=>A['sk_'+id]?{src:A['sk_'+id],f:''}:{src:A[SK[id].ic],f:SK[id].h
 const slotOf=id=>SLOTS.find(s=>s.id===id);
 const ico=id=>'<svg viewBox="0 0 24 24">'+slotOf(id).p+'</svg>';
 
-const V='0.15.0';
+const V='0.15.1';
 const KEY='novaloot_v1';
 const DEF={gold:0,gems:50,keys:30,lvl:1,xp:0,stage:0,gear:{},crate:1,drone:1,auto:false,autoSk:true,seen:false,snd:true,spd:1,tk:5,sk:{nova:{g:0,c:0,l:1},od:{g:0,c:0,l:1}},eq:['nova','od',null,null],autoEq:true,fr:{d:'',n:0}};
 let S=JSON.parse(JSON.stringify(DEF));

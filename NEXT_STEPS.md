@@ -5,7 +5,7 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 - Aplicația Android: `android-app/` (Capacitor 8, `com.novaloot.game`, pe tot ecranul, deschide adresa de mai sus) – se construiește singură cu `.github/workflows/android.yml` → pagina **Releases** (`NovaLoot-test-N.apk`).
 - Construire joc: `python3 src/build.py X.Y.Z` → `index.html` + `version.json`.
 
-## Notița curentă (30 nov 2026, v0.15.0)
+## Notița curentă (30 nov 2026, v0.15.1)
 **Făcut:**
 - Erou Unit-7 (alergare 8, atac 4, idle 4, înfrângere 4), drona Bolt, lada (4 cadre), fundal Neon City (recolorat pe sectoare).
 - Scrap Bot / Void Crawler Lv 1-3 (Sector 1/2/3, apoi ciclu), boss Warden MK-1.
@@ -37,6 +37,8 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 - v0.14.0 (30 nov, cerut de Marius): **4 skill-uri echipate deodată** (`S.eq` = 4 sloturi, pot fi `null`; `B.sk` = 4 cooldown-uri; 4 butoane `sk0..sk3` în luptă, 46 px) și **AUTO EQUIP** (`S.autoEq`, pornit implicit și pentru salvările vechi): echipează singur cele 4 cele mai tari skill-uri după `skM()` (grad × nivel) la pornire și după fiecare summon (`autoEquip()`). Pagina SKILLS: EQUIP / REMOVE (pune în primul slot liber sau înlocuiește cel mai slab; oprește AUTO EQUIP), AUTO EQUIP ON/OFF, AUTO CAST, SUMMON. `fixEq()` curăță sloturile greșite.
 
 - v0.15.0 (30 nov): pozele 57, 58, 59, 60, 61 în joc (`tools/art8.py`, listele `SETS` și `ATK`): Void Crawler Lv 3 mers 8 cadre; **atac 8 cadre** pentru Scrap Bot Lv 1 / 2 / 3 și Void Crawler Lv 1. Atacul monștrilor durează 0.48 s, iar lovitura cade pe erou când gheara / gura ajunge la el (`e.pend`, la `e.aT<=0.2`), nu la început. Poza 62 primită (Void Crawler Lv 2 atac) e alt monstru decât cel din joc – nefolosită.
+
+- v0.15.1 (30 nov): **iPhone** – taguri `apple-mobile-web-app-*` + `apple-touch-icon`: din Safari, Share → „Add to Home Screen” deschide jocul pe tot ecranul, cu iconița lui. Marius îl încearcă pe iPhone (netestat de mine pe iPhone real).
 
 **Urmează:**
 0. Marius reface 62 și face 63 (atac 8 cadre Void Crawler Lv 2 / Lv 3) → adaugă în `ATK` din `tools/art8.py`.
