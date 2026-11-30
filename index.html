@@ -177,6 +177,7 @@ button:active{transform:scale(.94)}
 @keyframes pop2{from{transform:scale(.2);opacity:0}}
 .ctr{text-align:center}
 .row:has(.tx){padding:9px 18px}
+#spd{height:26px;padding:0 10px;border-radius:13px;border:1.5px solid #2b3a7c;background:rgba(8,13,40,.82);color:#7f8fc4;font:700 13px Rajdhani,sans-serif}#spd.on{border-color:#ffb02e;color:#ffd98a}
 </style>
 </head>
 <body>
@@ -192,6 +193,7 @@ button:active{transform:scale(.94)}
     </div>
     <div id="stage"><div id="stn">SECTOR 1-1</div><div id="pips"></div></div>
     <div id="skills">
+      <button id="spd" aria-label="Game speed">×1</button>
       <button id="ask"><img data-i="i_auto" alt="">AUTO</button>
       <button class="sk" id="sk0" aria-label="Plasma Nova"><img data-i="i_nova" alt=""><span class="cd"></span></button>
       <button class="sk s2" id="sk1" aria-label="Overdrive"><img data-i="i_od" alt=""><span class="cd"></span></button>
@@ -253,9 +255,9 @@ const skIcon=id=>A['sk_'+id]?{src:A['sk_'+id],f:''}:{src:A[SK[id].ic],f:SK[id].h
 const slotOf=id=>SLOTS.find(s=>s.id===id);
 const ico=id=>'<svg viewBox="0 0 24 24">'+slotOf(id).p+'</svg>';
 
-const V='0.10.0';
+const V='0.10.1';
 const KEY='novaloot_v1';
-const DEF={gold:0,gems:50,keys:30,lvl:1,xp:0,stage:0,gear:{},crate:1,drone:1,auto:false,autoSk:true,seen:false,snd:true,tk:5,sk:{nova:{g:0,c:0,l:1},od:{g:0,c:0,l:1}},eq:['nova','od'],fr:{d:'',n:0}};
+const DEF={gold:0,gems:50,keys:30,lvl:1,xp:0,stage:0,gear:{},crate:1,drone:1,auto:false,autoSk:true,seen:false,snd:true,spd:1,tk:5,sk:{nova:{g:0,c:0,l:1},od:{g:0,c:0,l:1}},eq:['nova','od'],fr:{d:'',n:0}};
 let S=JSON.parse(JSON.stringify(DEF));
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -293,7 +295,7 @@ function spawnEnemy(){const i=S.stage,boss=(i%5===4)&&B.wave===4,sec=Math.floor(
   const type=boss?'boss':(Math.random()<0.5?'mutant':'tank'),m=Math.pow(1.14,i);
   const e={type:type,tier:sec%3,col:['red','green','yellow','blue'][(sec+(Math.random()*2|0))%4],x:W+70*U,at:Math.random(),cd:0.5,aT:0,hurt:0,dead:false,dt:0};
   e.max=60*m*(boss?6:type==='tank'?1.35:1);e.hp=e.max;e.atk=6*m*(boss?1.6:type==='tank'?0.8:1);
-  e.int=boss?1.5:type==='tank'?1.6:1.2;e.range=(boss?200:type==='tank'?112:100)*U;e.spd=boss?50:type==='tank'?58:74;
+  e.int=boss?1.5:type==='tank'?1.6:1.2;e.range=boss?Math.min(290*U,W-HX()-78*U):(type==='tank'?112:100)*U;e.spd=boss?50:type==='tank'?58:74;
   e.gold=6*Math.pow(1.13,i)*(boss?8:1);B.en=e;if(boss)B.banner={text:'BOSS INCOMING',t:1.4,c:'#ff4f6d'}}
 function eY(e){return e.type==='boss'?G-34*U+Math.sin(B.t*3)*6*U:G}
 function eMid(e){return e.type==='boss'?eY(e)-78*U:G-(e.type==='tank'?36:48)*U}
@@ -394,7 +396,7 @@ function draw(){const p=PAL[Math.floor(S.stage/10)%PAL.length];cx.setTransform(D
   cx.textAlign='center';for(const n of B.nums){const s=(n.big?24:17)*U*(n.t<0.12?0.6+n.t/0.12*0.6:1);cx.font='800 '+s+'px Rajdhani,sans-serif';cx.globalAlpha=n.t>0.6?1-(n.t-0.6)/0.3:1;cx.lineWidth=4;cx.strokeStyle='rgba(3,6,20,.9)';cx.strokeText(n.txt,n.x,n.y);cx.fillStyle=n.c;cx.fillText(n.txt,n.x,n.y)}
   cx.globalAlpha=1;cx.restore();
   if(B.banner){const bn=B.banner,k=Math.min(1,(bn.t>0.25?1:bn.t/0.25));cx.globalAlpha=k;cx.fillStyle='rgba(3,6,20,.6)';cx.fillRect(0,H*0.36-28*U,W,(bn.sub?66:50)*U);cx.font='800 '+26*U+'px Rajdhani,sans-serif';cx.fillStyle=bn.c;cx.fillText(bn.text,W/2,H*0.36+6*U);if(bn.sub){cx.font='700 '+14*U+'px Rajdhani,sans-serif';cx.fillStyle='#e8f0ff';cx.fillText(bn.sub,W/2,H*0.36+28*U)}cx.globalAlpha=1}}
-let last=0;function loop(ts){const dt=Math.min(0.05,(ts-last)/1000||0);last=ts;update(dt);draw();requestAnimationFrame(loop)}
+let last=0;function loop(ts){const dt=Math.min(0.05,(ts-last)/1000||0);last=ts;update(dt*(S.spd>1?1.5:1));draw();requestAnimationFrame(loop)}
 
 /* ---------- sound ---------- */
 let AC=null;
@@ -412,7 +414,7 @@ function hud(){ST=stats();$('lvn').textContent=S.lvl;$('pwn').textContent=fmt(ST
   $('bcs').textContent='Lv '+S.crate;$('bc').classList.toggle('can',S.gold>=crateCost());$('nd').classList.toggle('dot',S.gold>=droneCost());
   const ba=$('ba');ba.classList.toggle('lock',S.lvl<5);ba.classList.toggle('on',S.auto&&S.lvl>=5);$('bas').textContent=S.lvl<5?'hero Lv 5':(S.auto?'ON':'OFF');
   for(let i=0;i<2;i++){if(!SK[S.eq[i]]||!S.sk[S.eq[i]])S.eq[i]=i?'od':'nova';const im=$('sk'+i).firstElementChild;if(im.dataset.k!==S.eq[i]){const ic=skIcon(S.eq[i]);im.dataset.k=S.eq[i];im.src=ic.src;im.style.filter=ic.f}}$('ns').classList.toggle('dot',freeLeft()>0);
-  $('ask').classList.toggle('on',S.autoSk);$('tap').classList.toggle('hint',!S.seen)}
+  $('spd').textContent=S.spd>1?'×1.5':'×1';$('spd').classList.toggle('on',S.spd>1);$('ask').classList.toggle('on',S.autoSk);$('tap').classList.toggle('hint',!S.seen)}
 function gear(popId){const mk=ids=>ids.map(id=>{const it=S.gear[id];if(!it)return '<div class="slot" data-s="'+id+'"><img class="gi e" alt="" src="'+A['g_'+id+'_0']+'"></div>';return '<div class="slot r'+it.r+(popId===id?' pop':'')+'" data-s="'+id+'"><img class="gi" alt="" src="'+A['g_'+id+'_'+it.r]+'"><span class="l">Lv '+it.l+'</span></div>'}).join('');
   $('gl').innerHTML=mk(['helmet','armor','boots','core']);$('gr').innerHTML=mk(['blaster','gloves','visor','chip'])}
 function card(it){if(!it)return '<div class="card empty">Empty slot</div>';const r=RAR[it.r],sl=slotOf(it.s);
@@ -441,7 +443,7 @@ setInterval(()=>{if(S.auto&&S.lvl>=5&&S.keys>0)openCrate(true)},450);
 setInterval(()=>{if(S.keys<60){S.keys++;$('kn').textContent=S.keys}},20000);
 setInterval(save,5000);
 $('ba').onclick=()=>{if(S.lvl<5){toast('Unlocks at hero Lv 5 — sell gear for XP','#8fb6ff');return}S.auto=!S.auto;hud()};
-$('ask').onclick=()=>{S.autoSk=!S.autoSk;hud()};
+$('ask').onclick=()=>{S.autoSk=!S.autoSk;hud()};$('spd').onclick=()=>{S.spd=S.spd>1?1:1.5;hud();save()};
 $('sk0').onclick=()=>cast(0);$('sk1').onclick=()=>cast(1);
 setInterval(()=>{for(let i=0;i<2;i++){const b=$('sk'+i),w=B.sk[i]>0;b.classList.toggle('wait',w);if(w)b.lastElementChild.textContent=Math.ceil(B.sk[i])}$('sk1').classList.toggle('act',false)},120);
 function heroM(){const s=ST;openM('HERO · UNIT-7','<img src="'+A.h_port+'" alt="" style="display:block;height:120px;margin:0 auto 8px">'+row('Level',S.lvl)+row('Power',fmt(s.power))+row('Attack',fmt(s.atk))+row('Health',fmt(s.hp))+row('Crit chance',s.crit.toFixed(1)+'%')+row('Attack speed',s.aps.toFixed(2)+'/s')+'<div class="btns" style="margin-top:8px"><button class="btn" id="mSnd">SOUND<small>'+(S.snd?'ON':'OFF')+'</small></button><button class="btn" id="mR">RESET<small>progress</small></button></div><div class="note">Nova Loot v'+V+'</div>',false,'nh');
