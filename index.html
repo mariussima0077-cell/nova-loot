@@ -304,7 +304,7 @@ const skIcon=id=>A['sk_'+id]?{src:A['sk_'+id],f:''}:{src:A[SK[id].ic],f:SK[id].h
 const slotOf=id=>SLOTS.find(s=>s.id===id);
 const ico=id=>'<svg viewBox="0 0 24 24">'+slotOf(id).p+'</svg>';
 
-const V='0.25.1';
+const V='0.25.2';
 const KEY='novaloot_v1';
 const DEF={gold:0,gems:50,keys:30,lvl:1,xp:0,stage:0,gear:{},crate:1,drone:1,auto:false,autoSk:true,seen:false,snd:true,spd:1,tk:5,core:10,deq:['ion',null,null],dautoEq:true,sk:{nova:{g:0,c:0,l:1},od:{g:0,c:0,l:1}},eq:['nova','od',null,null],autoEq:true,fr:{d:'',n:0},pets:{pup:{g:0,c:0}},peq:['pup',null,null],petAuto:true,dg:{d:'',sel:'gem',gem:{c:0,n:0,l:1},box:{c:0,n:0,l:1},tk:{c:0,n:0,l:1}}};
 let S=JSON.parse(JSON.stringify(DEF));
@@ -392,12 +392,14 @@ function hit(e,dmg,crit,c){if(!e||e.dead)return;dmg=Math.max(1,Math.round(dmg));
 /* pets în luptă: cei din față (mel) merg la monstru și primesc loviturile; owl / slime stau în spate */
 function syncPets(){fixPeq();if(!UL('p')){B.BP=[];return}const old=B.BP;B.BP=S.peq.filter(Boolean).map(id=>{const o=old.find(q=>q.id===id);if(o)return o;const mx=petMax(id);return{id:id,x:HX()-40*U,hp:mx,max:mx,cd:1+Math.random(),aT:0,hit:0,dead:0,rt:0,at:Math.random()}})}
 const petMax=id=>Math.round(ST.hp*0.5*petM(id)*(PT[id].tank?2:1));
-const petHome=(q,i)=>{const mel=B.BP.filter(z=>PT[z.id].mel),bk=B.BP.filter(z=>!PT[z.id].mel);return PT[q.id].mel?HX()+(46+mel.indexOf(q)*30)*U:HX()-(98+bk.indexOf(q)*36)*U};
+/* v0.25.2: pets din față ordonați după mărime (petBig): cel mai mare în spate-sus, cel mai mic în față-jos – în scară, se văd toți */
+const petBig=mel=>mel.slice().sort((a,b)=>PT[b.id].h-PT[a.id].h||B.BP.indexOf(a)-B.BP.indexOf(b));
+const petHome=(q,i)=>{const mel=B.BP.filter(z=>PT[z.id].mel),bk=B.BP.filter(z=>!PT[z.id].mel);return PT[q.id].mel?HX()+(46+petBig(mel).indexOf(q)*(mel.length>2?38:30))*U:HX()-(98+bk.indexOf(q)*36)*U};
 function frontPet(){let f=null;for(const q of B.BP)if(PT[q.id].mel&&!q.dead&&(!f||q.x>f.x))f=q;return f}
 function petsFight(dt,e){const h=B.hero;const mel=B.BP.filter(z=>PT[z.id].mel);
   for(const q of B.BP){const k=PT[q.id],m=petM(q.id);q.at+=dt;q.aT=Math.max(0,q.aT-dt);q.max=petMax(q.id);
     if(q.dead){q.rt-=dt;if(q.rt<=0){q.dead=0;q.hp=q.max;q.x=HX()-40*U}continue}
-    let tx=petHome(q);if(k.mel&&e&&!e.dead){const j=mel.indexOf(q);tx=Math.max(HX()+30*U,e.x-(86+j*34+(e.mega?46:e.type==='boss'?30:0))*U)}
+    let tx=petHome(q);if(k.mel&&e&&!e.dead){const j=mel.length-1-petBig(mel).indexOf(q);tx=Math.max(HX()+30*U,e.x-(86+j*(mel.length>2?44:34)+(e.mega?46:e.type==='boss'?30:0))*U)}
     q.mv=Math.abs(q.x-tx)>3*U;if(q.mv)q.x+=Math.sign(tx-q.x)*Math.min(Math.abs(tx-q.x),190*U*dt);
     if(!e||e.dead)continue;const near=!k.mel||!q.mv;q.cd-=dt;
     if(near&&q.cd<=0&&!(q.id==='slime'&&h.hp>h.max*0.9&&!B.BP.some(z=>!z.dead&&z.hp<z.max*0.8))){q.cd=k.cd;q.aT=0.5;q.hit=1}
@@ -494,7 +496,8 @@ function draw(){const p=PAL[Math.floor(S.stage/10)%PAL.length];cx.setTransform(D
   
   const e=B.en;
   if(B.beam>0&&e)beam(B.dmz?B.dmz.x:dx+20*U,B.dmz?B.dmz.y:dy+3*U,e.x,eMid(e),'c',15*U,B.beam>0.08);
-  const petLane=q=>{const k=PT[q.id];if(k.fly)return 0;const L=B.BP.filter(z=>PT[z.id].mel===k.mel&&!PT[z.id].fly),i=L.indexOf(q);return i%2?-22*U:6*U};
+  /* v0.25.2: rândul după mărime – cel mai mare sus (în spate), cel mai mic jos (în față), ca să se vadă toți */
+  const petLane=q=>{const k=PT[q.id];if(k.fly)return 0;const L=B.BP.filter(z=>PT[z.id].mel===k.mel&&!PT[z.id].fly).sort((a,b)=>PT[b.id].h-PT[a.id].h||B.BP.indexOf(a)-B.BP.indexOf(b)),i=L.indexOf(q),n=L.length;if(n<2)return 6*U;return n>2?[-30,-13,6][i]*U:i===0?-22*U:6*U};
   const drawPet=q=>{const k=PT[q.id];if(!IM['pt_'+q.id+'7'])return;const ph=k.h*U*1.75*(1+petLane(q)/(300*U));let fr,al=1;
     if(q.dead){if(q.rt<5.5)return;al=(q.rt-5.5)/0.5}
     if(q.aT>0)fr='pt_'+q.id+(4+Math.min(3,Math.floor((1-q.aT/0.5)*4)));else if(q.mv||B.mode==='advance')fr='pt_'+q.id+(Math.floor(q.at*10)%4);else fr=IM['pt_'+q.id+'_i7']?'pt_'+q.id+'_i'+(Math.floor(q.at*8)%8):'pt_'+q.id+(k.fly||q.id==='slime'?Math.floor(q.at*6)%4:0);
@@ -798,7 +801,7 @@ function start(){fixPeq();syncPets();lockUI();setTimeout(tutUI,300);if(S.autoEq)
   document.head.appendChild(css);resize();window.addEventListener('resize',resize);ST=stats();B.hero.hp=ST.hp;gear();hud();navSel('nb');draw();ready=true;$('lb').style.display='none';$('tts').style.display='block'}
 $('load').addEventListener('click',()=>{if(!ready)return;ready=false;ac();SFX.clear();resize();$('load').classList.add('out');setTimeout(()=>{$('load').style.display='none'},420);last=0;requestAnimationFrame(loop)});
 checkUpdate().then(up=>{if(up)return;const t0=Date.now();names.forEach(n=>{const im=new Image();im.onload=im.onerror=()=>{done++;$('lbf').style.width=(done/names.length*100)+'%';if(done===names.length)setTimeout(start,Math.max(0,700-(Date.now()-t0)))};im.src=A[n];IM[n]=im})});
-window.__game={S:()=>S,B:B};
+window.__game={S:()=>S,B:B,sync:()=>syncPets()};
 })();
 </script>
 </body>

@@ -86,6 +86,8 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 
 - v0.25.0 (cerut de Marius): **EVENTS → DAILY CHECK-IN** (`eventsM`, `checkinM`, `S.ci={d,n}`, `ciR`). Pozele #1-#7 ale lui Marius (`tools/art17.py`; originale `art/ci_*.png`; cardurile aveau carouri desenate – scoase în script, „#1” șters de pe banner): banner `ci_bn`, carduri `ci_card` / `ci_card7`, ștampila `ci_ok`, `ci_gem`, `ci_tk`, butoane `ci_b1` / `ci_b0`. Ciclu de 7 zile, o revendicare pe zi (miezul nopții, ora telefonului), zilele sărite NU resetează ciclul; după ziua 7 începe o săptămână nouă. Recompense: Z1 100 gems, Z2 20 tichete, Z3 150 gems, Z4 25 tichete, Z5 200 gems, Z6 30 tichete, Z7 500 gems + 40 tichete (v0.25.1, Marius: minim 20 tichete). Punct roșu pe EVENTS când e ceva de luat; la CLAIM: ștampila cade pe card + sunet + toast.
 
+- v0.25.2 (cerut de Marius): **pets din față așezați după mărime** (`petBig`, `petLane`, `petHome`): cel mai mare (Scrap Drake) sus / în spate, cel mai mic jos / în față, ca să se vadă toți. Cu 3 pets în față: 3 rânduri (-30 / -13 / +6) în scară, distanța pe x 44 în luptă / 38 acasă. Se schimbă singur la orice echipare. `__game.sync()` pentru teste.
+
 **Urmează:**
 1. Marius încearcă DAILY CHECK-IN și spune dacă recompensele sunt ok.
 1. Marius încearcă dungeon-urile: dificultate și recompense (diamante, chei, tichete).
