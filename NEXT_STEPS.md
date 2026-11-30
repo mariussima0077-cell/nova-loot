@@ -82,6 +82,8 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 
 - v0.24.1 (Marius: „e ok” pentru 1-2 / 1-5 / 1-10): **DUNGEONS blocat până după stage 1-10** (`ULS.g`), lacăt în bara de jos, NEW UNLOCK cu OPEN → pagina DUNGEONS. Salvările care au trecut deja de 1-10 îl au deblocat.
 
+- Decizie Marius (30 nov): **summon fără garanții** (fără pity, fără minim Rare la ×10) – fiecare element are șansă egală (6 skill-uri erou, 6 dronă, 6 pets după 1-10), gradele 45/30/17/6.2/1.5/0.3 %. De păstrat așa.
+
 **Urmează:**
 1. Marius încearcă dungeon-urile: dificultate și recompense (diamante, chei, tichete).
 1. Marius spune cum se simte mega bossul (mărime, cât de greu e, recompense) și animațiile noi.
