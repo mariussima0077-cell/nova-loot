@@ -298,7 +298,7 @@ const skIcon=id=>A['sk_'+id]?{src:A['sk_'+id],f:''}:{src:A[SK[id].ic],f:SK[id].h
 const slotOf=id=>SLOTS.find(s=>s.id===id);
 const ico=id=>'<svg viewBox="0 0 24 24">'+slotOf(id).p+'</svg>';
 
-const V='0.20.0';
+const V='0.20.1';
 const KEY='novaloot_v1';
 const DEF={gold:0,gems:50,keys:30,lvl:1,xp:0,stage:0,gear:{},crate:1,drone:1,auto:false,autoSk:true,seen:false,snd:true,spd:1,tk:5,core:10,deq:['ion',null,null],dautoEq:true,sk:{nova:{g:0,c:0,l:1},od:{g:0,c:0,l:1}},eq:['nova','od',null,null],autoEq:true,fr:{d:'',n:0}};
 let S=JSON.parse(JSON.stringify(DEF));
@@ -407,7 +407,7 @@ function update(dt){B.t+=dt;const h=B.hero;h.max=ST.hp;if(h.hp>h.max)h.hp=h.max;
       {let px=e.x;for(const f of B.pack){f.at+=dt;if(f.dead){f.dt-=dt;continue}const tx=px+66*U;f.mv=f.x>tx+1;if(f.mv&&!(f.stun>0))f.x=Math.max(tx,f.x-f.spd*U*dt);if(f.stun>0)f.stun-=dt;px=f.x}}
       if(e.pend&&e.aT<=0.2){const d2=e.pend;e.pend=0;heroHit(d2)}
       if(B.mode==='fight'){h.cd-=dt*(B.od>0?2:1);
-        if(h.cd<=0){h.cd=1/ST.aps;h.atT=0.24;SFX.shoot();B.bolts.push({x:HX()+64*U,y:G-70*U})}
+        if(h.cd<=0){h.cd=1/ST.aps;h.atT=0.24;SFX.shoot();B.bolts.push({x:HX()+70*U,y:G-77*U})}
         B.dcd-=dt;if(B.dcd<=0){B.dcd=DFORM[dForm()].r;B.beam=0.16;B.dfT=0.3;SFX.drone();hit(e,ST.atk*droneMul(),false,'#7af3ff')}
         if(S.autoSk){for(let i=0;i<4;i++)if(B.sk[i]<=0)cast(i,true)}
         for(let i=0;i<3;i++)if(B.dsk[i]<=0&&S.deq[i]&&!dcast(i))B.dsk[i]=0.5}}}
@@ -438,7 +438,7 @@ function draw(){const p=PAL[Math.floor(S.stage/10)%PAL.length];cx.setTransform(D
   const bg=bgFor(IM.bg3_far?10+Math.floor(S.stage/10)%3:Math.floor(S.stage/10)%PAL.length);
   if(bg){const fh=Math.ceil(H*548/768);let tw=bg.far.width*(fh/bg.far.height);for(let x=-((B.scroll*0.3)%tw);x<W;x+=tw)cx.drawImage(bg.far,x,0,tw+1,fh);
     const nh=H-fh+1;tw=bg.near.width*(nh/bg.near.height);for(let x=-(B.scroll%tw);x<W;x+=tw)cx.drawImage(bg.near,x,fh-1,tw+1,nh)}
-  const h=B.hero,hx=HX(),hh=134*U;
+  const h=B.hero,hx=HX(),hh=147.4*U;
   /* drone */
   const dx=hx-32*U,dy=G-206*U+Math.sin(B.t*3.2)*6*U;
   cx.fillStyle='rgba(0,0,0,.25)';cx.beginPath();cx.ellipse(dx,G+2,16*U,3.5*U,0,0,7);cx.fill();
@@ -477,7 +477,7 @@ function draw(){const p=PAL[Math.floor(S.stage/10)%PAL.length];cx.setTransform(D
   if(e)drawE(e);
   cx.globalCompositeOperation='lighter';
   for(const b of B.bolts){const im=IM.fx_bolt,bh=24*U,bw=bh*im.width/im.height;cx.drawImage(im,b.x-bw+6*U,b.y-bh/2,bw,bh)}
-  if(h.atT>0.15&&B.mode==='fight'){const im=IM.fx_muz,mh=44*U,mw=mh*im.width/im.height;cx.drawImage(im,hx+51*U,G-70*U-mh/2,mw,mh)}
+  if(h.atT>0.15&&B.mode==='fight'){const im=IM.fx_muz,mh=44*U,mw=mh*im.width/im.height;cx.drawImage(im,hx+56*U,G-77*U-mh/2,mw,mh)}
   for(const f of B.fx){if(f.k==='sp'){const k=f.t/0.18,im=f.c?IM.fx_hit1:IM.fx_hit0,sh=(f.c?84:54)*U*(0.7+0.6*k),sw=sh*im.width/im.height;cx.globalAlpha=1-k*k;cx.drawImage(im,f.x-sw/2,f.y-sh/2,sw,sh);cx.globalAlpha=1}
     else if(f.k==='ev'){const im=IM['ev'+Math.min(7,Math.floor(f.t/0.8*8))];if(im){const d=B.dpos||{x:f.x,y:f.y};cx.drawImage(im,d.x-f.s/2,d.y-f.s/2,f.s,f.s)}}
     else if(f.k==='nv'){const im=IM.nv7?IM['nv'+Math.min(7,Math.floor(f.t/0.5*8))]:IM['nv'+Math.min(3,Math.floor(f.t/0.5*4))],sw=f.s*im.width/im.height;cx.drawImage(im,f.x-sw/2,f.y-f.s/2,sw,f.s)}
