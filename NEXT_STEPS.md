@@ -5,7 +5,7 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 - Aplicația Android: `android-app/` (Capacitor 8, `com.novaloot.game`, pe tot ecranul, deschide adresa de mai sus) – se construiește singură cu `.github/workflows/android.yml` → pagina **Releases** (`NovaLoot-test-N.apk`).
 - Construire joc: `python3 src/build.py X.Y.Z` → `index.html` + `version.json`.
 
-## Notița curentă (30 nov 2026, v0.12.0)
+## Notița curentă (30 nov 2026, v0.13.0)
 **Făcut:**
 - Erou Unit-7 (alergare 8, atac 4, idle 4, înfrângere 4), drona Bolt, lada (4 cadre), fundal Neon City (recolorat pe sectoare).
 - Scrap Bot / Void Crawler Lv 1-3 (Sector 1/2/3, apoi ciclu), boss Warden MK-1.
@@ -29,8 +29,11 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 - v0.12.0 (30 nov): **pozele 33, 40-46 puse în joc** (`tools/art6.py`; originale `art/atk8.png`, `scrap_walk8.png`, `crawler_walk8.png`, `crate8.png`, `ex8.png`, `titan1/2/3.png`). Erou tras 8 cadre (`h_atk0..7`), Scrap Bot și Void Crawler Lv 1 mers 8 cadre (`s_walk0..7`, `v_walk0..7`; Lv 2/3 au încă 4 – codul alege singur după `IM[P+'walk7']`), lada 8 cadre (`c_0..7`, `crateAnim()`), explozie 8 cadre (`ex0..7`, 0.6 s).
 - v0.12.0: **MEGA BOSS Titan MK-1/2/3** (`mb1_0..7`, `mb2_*`, `mb3_*`: idle ×4, charge, fire, hurt, destroyed). Apare la ultimul val din stage X-10 (sfârșitul sectorului), nivelul = nivelul sectorului (Sector 1 → MK-1, 2 → MK-2, 3 → MK-3, apoi ciclu). În cod: `e.mega` (tipul rămâne `'boss'`), HP ×13, atac ×2.1, aur ×24, recompensă +15 keys, +30 gems, +6 tichete; trage cu laser de la distanță ca Warden, la moarte rămâne epava + 4 explozii. Warden MK-1 rămâne bossul de la X-5.
 
+- v0.13.0 (30 nov): **pagina SUMMON refăcută cu animații** (pozele 50-53, `tools/art7.py`; originale `art/summon2.png`, `portal_burst.png`, `capsule.png`, `reveal.png`). Scena portalului `sm_bg` cu vârtej care se rotește (`sm_p1`, `sm_p2`); la summon: vârtejul accelerează → explozia portalului `sm_p0..7` + flash + scuturare → capsulele `sm_c0..7` ies pe rând și se deschid → skill-ul apare cu lumina gradului (`sm_r0..3` recolorate cu `hue-rotate` pe grad, `sm_g0..3` aurii la Legendary) → numele celui mai bun skill + butoanele SKILLS / AGAIN. TAP TO SKIP sare animația. Codul: `smStage()`, `doSummon()`, `smTok` (orice altă fereastră oprește animația). Fereastra e blocată cât timp rulează.
+- v0.13.0: **portretul mare al eroului** (poza 31, `art/hero_portrait.png` → `h_port`) în pagina Hero.
+
 **Urmează:**
-0. **Remake pagina SUMMON cu animații** când vin pozele 50-53 (vezi jos).
+0. Pozele 54-57 (mers 8 cadre monștri Lv 2 / Lv 3) – prompturi date; se taie ca în `tools/art6.py`.
 1. Marius spune cum se simte mega bossul (mărime, cât de greu e, recompense) și animațiile noi.
 2. Mers 8 cadre și pentru monștrii Lv 2 / Lv 3 (planșe noi, dacă vrea Marius).
 3. Muzică de fundal: trebuie un fișier audio.
@@ -38,18 +41,12 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 5. Pentru Google Play mai târziu: cheie de semnare nouă + secretele GitHub, cont Play, fișă magazin.
 
 **Lipsesc poze:**
-- 31 (portret mare erou, pagina Hero).
+- 54-57 (mers 8 cadre Scrap Bot / Void Crawler Lv 2 și Lv 3).
 - Opțional: mers 8 cadre pentru Scrap Bot / Void Crawler Lv 2 și Lv 3, atac monștri cu mai multe cadre (acum 2), boss Warden Lv 2/3, fundaluri diferite pe sector.
 - Skill-urile Shock și Surge (dacă rămân în joc) folosesc încă efectele Nova / Overdrive.
 
 ## Planșe cerute lui Marius și încă neprimite (cum se taie când vin)
 Toate 1536x1024 dacă nu scrie altfel; personaje/iconițe pe verde, efecte pe negru. Prompturile sunt în chatul din 30 nov (numerotate).
-- **31 – portret mare erou** 1024×1536 pe verde → `h_port` în `heroM()`.
-- **Remake pagina SUMMON (cerut de Marius 30 nov, prompturi date în chat):** portalul rămâne sus, la summon pornește animația portalului, apoi capsulele ies pe rând, se deschid și arată skill-ul cu lumina gradului (Legendary = explozie aurie).
-  - **50 – scena portalului** fără iconițe, poză plină 1536x1024 → `sm_bg` (în locul `summon_bn`).
-  - **51 – explozia portalului** pe negru, 4×2 (8 cadre) → `sm_p0..7`, peste portal, blend `lighter`/`screen`.
-  - **52 – capsula de skill** pe verde, 4×2 (8 cadre: închisă → deschisă) → `sm_c0..7`.
-  - **53 – lumina de reveal** pe negru, 4×2: rândul 1 = 4 cadre cyan (recolorate din cod pe grad), rândul 2 = 4 cadre aurii (Legendary) → `sm_r0..3`, `sm_g0..3`.
 - **54 / 55 – Scrap Bot Lv 2 / Lv 3 mers 8 cadre**, **56 / 57 – Void Crawler Lv 2 / Lv 3 mers 8 cadre** (4×2, pe verde) → `s2_walk0..7`, `s3_*`, `v2_*`, `v3_*` (taie ca în `tools/art6.py`; codul le folosește singur).
 - Opțional: boss Lv 2 / Lv 3 (aceeași planșă 3×2 ca `art/boss.png`), fundaluri pe sector.
 

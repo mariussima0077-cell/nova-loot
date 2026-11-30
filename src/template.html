@@ -187,6 +187,28 @@ button:active{transform:scale(.94)}
 .card{padding-left:12px;padding-right:12px}.card .nm{font-size:13px}
 /* v0.12.0 – lada cu 8 cadre e mai inalta (capac deschis): marita ca lada inchisa sa ramana la fel */
 #crate img{transform:scale(1.1);transform-origin:50% 100%}
+/* v0.13.0 – pagina SUMMON noua: portal animat, capsule, lumina de grad */
+.smv{position:relative;width:100%;aspect-ratio:3/2;background:#0a1238 center/cover no-repeat;border-radius:10px;overflow:hidden;margin-bottom:6px}
+.smv img{position:absolute;left:50%;top:43%;pointer-events:none}
+.smv .sw{width:44%;margin:-22% 0 0 -22%;opacity:.6;mix-blend-mode:screen;animation:smspin 7s linear infinite}
+.smv .sw2{width:30%;margin:-15% 0 0 -15%;opacity:.5;mix-blend-mode:screen;animation:smspin 4s linear infinite reverse}
+.smv .pb{width:84%;transform:translate(-50%,-50%);display:none}
+.smv.go .sw{animation-duration:.7s;opacity:.95}.smv.go .sw2{animation-duration:.45s;opacity:.9}
+.smv.fl::after{content:'';position:absolute;inset:0;background:#fff;animation:smfl .45s forwards}
+.smv .tap{position:absolute;left:0;right:0;bottom:5px;text-align:center;font-size:10px;letter-spacing:1px;color:#bfe9ff;opacity:.75}
+@keyframes smshk{20%{transform:translate(-4px,2px)}45%{transform:translate(4px,-2px)}70%{transform:translate(-2px,1px)}}.smv.shk2{animation:smshk .3s}
+@keyframes smspin{to{transform:rotate(360deg)}}@keyframes smfl{from{opacity:.85}to{opacity:0}}
+@keyframes smin{from{transform:translateY(-70px) scale(.15);opacity:0}60%{opacity:1}to{transform:none}}
+@keyframes smpop{from{transform:scale(.4)}60%{transform:scale(1.18)}to{transform:none}}
+.sres.one{grid-template-columns:42%!important;justify-content:center}
+.sr.wait{background-image:none!important;animation:none;visibility:hidden}
+.sr.cap{background-image:none!important;visibility:visible;animation:smin .32s backwards}
+.sr.cap>img.ic,.sr.cap>b{visibility:hidden}
+.sr .cp{position:absolute;left:4%;top:4%;width:92%!important;height:92%!important;border-radius:0!important;object-fit:contain}
+.sr .rv{position:absolute;left:-45%;top:-50%;width:190%!important;height:190%!important;border-radius:0!important;object-fit:contain;pointer-events:none;z-index:2}
+.sr.done{animation:smpop .28s}.sr.done.hi{filter:drop-shadow(0 0 6px var(--c))}
+.sres .sr b{left:3%;right:3%;white-space:nowrap;font-size:9px}
+.smn{text-align:center;font-weight:700;min-height:20px;margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -440,10 +462,10 @@ function gear(popId){const mk=ids=>ids.map(id=>{const it=S.gear[id];if(!it)retur
 function card(it){if(!it)return '<div class="card empty">Empty slot</div>';const r=RAR[it.r],sl=slotOf(it.s);
   return '<div class="card"><div class="ic r'+it.r+'"><img alt="" src="'+A['g_'+it.s+'_'+it.r]+'"></div><div class="nm">'+PRE[it.r]+' '+sl.n+'</div><div class="rr" style="color:'+r.c+'">'+r.n.toUpperCase()+' · Lv '+it.l+'</div><div class="st">'+(sl.t==='atk'?'ATK':'HP')+' <b>+'+fmt(it.v)+'</b>'+(it.b?'<br>'+(it.b==='crit'?'Crit':'Speed')+' <b>+'+it.bv+'%</b>':'')+'</div></div>'}
 const row=(l,v)=>'<div class="row"><span>'+l+'</span><b>'+v+'</b></div>';
-let pending=null,busy=false,cT=[];function crateAnim(){const im=$('cimg');cT.forEach(clearTimeout);if(!A.c_7){im.src=A.c_1;cT=[setTimeout(()=>{im.src=A.c_2},70),setTimeout(()=>{im.src=A.c_3},150),setTimeout(()=>{im.src=A.c_0},560)];return}im.src=A.c_1;cT=[2,3,4,5,6,7].map((k,j)=>setTimeout(()=>{im.src=A['c_'+k]},45*(j+1))).concat(setTimeout(()=>{im.src=A.c_0},620))}
+let smTok=0,pending=null,busy=false,cT=[];function crateAnim(){const im=$('cimg');cT.forEach(clearTimeout);if(!A.c_7){im.src=A.c_1;cT=[setTimeout(()=>{im.src=A.c_2},70),setTimeout(()=>{im.src=A.c_3},150),setTimeout(()=>{im.src=A.c_0},560)];return}im.src=A.c_1;cT=[2,3,4,5,6,7].map((k,j)=>setTimeout(()=>{im.src=A['c_'+k]},45*(j+1))).concat(setTimeout(()=>{im.src=A.c_0},620))}
 const M=$('modal'),SH=$('sheet');
 function navSel(id){document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('sel',b.id===(id||'nb')))}
-function openM(title,html,lock,tab){if(busy&&!lock)return;SH.innerHTML='<h3>'+title+'</h3>'+(lock?'':'<button class="x" id="mX" aria-label="Close"></button>')+'<div class="wb">'+html+'</div>';M.classList.add('show');M.dataset.lock=lock?'1':'';if(!lock)$('mX').onclick=closeM;navSel(tab)}
+function openM(title,html,lock,tab){if(busy&&!lock)return;smTok++;SH.innerHTML='<h3>'+title+'</h3>'+(lock?'':'<button class="x" id="mX" aria-label="Close"></button>')+'<div class="wb">'+html+'</div>';M.classList.add('show');M.dataset.lock=lock?'1':'';if(!lock)$('mX').onclick=closeM;navSel(tab)}
 function closeM(){M.classList.remove('show');pending=null;navSel('nb')}
 M.addEventListener('click',e=>{if(e.target===M&&!M.dataset.lock)closeM()});
 function powerWith(it){const g=Object.assign({},S.gear);g[it.s]=it;return stats(g).power}
@@ -466,7 +488,7 @@ $('ba').onclick=()=>{if(S.lvl<5){toast('Unlocks at hero Lv 5 — sell gear for X
 $('ask').onclick=()=>{S.autoSk=!S.autoSk;hud()};$('spd').onclick=()=>{S.spd=S.spd>1?1:1.5;hud();save()};
 $('sk0').onclick=()=>cast(0);$('sk1').onclick=()=>cast(1);
 setInterval(()=>{for(let i=0;i<2;i++){const b=$('sk'+i),w=B.sk[i]>0;b.classList.toggle('wait',w);if(w)b.lastElementChild.textContent=Math.ceil(B.sk[i])}$('sk1').classList.toggle('act',false)},120);
-function heroM(){const s=ST;openM('HERO · UNIT-7','<img src="'+A.h_port+'" alt="" style="display:block;height:120px;margin:0 auto 8px">'+row('Level',S.lvl)+row('Power',fmt(s.power))+row('Attack',fmt(s.atk))+row('Health',fmt(s.hp))+row('Crit chance',s.crit.toFixed(1)+'%')+row('Attack speed',s.aps.toFixed(2)+'/s')+'<div class="btns" style="margin-top:8px"><button class="btn" id="mSnd">SOUND<small>'+(S.snd?'ON':'OFF')+'</small></button><button class="btn" id="mR">RESET<small>progress</small></button></div><div class="note">Nova Loot v'+V+'</div>',false,'nh');
+function heroM(){const s=ST;openM('HERO · UNIT-7','<img src="'+A.h_port+'" alt="" style="display:block;height:150px;margin:0 auto 8px;filter:drop-shadow(0 0 10px rgba(39,224,240,.45))">'+row('Level',S.lvl)+row('Power',fmt(s.power))+row('Attack',fmt(s.atk))+row('Health',fmt(s.hp))+row('Crit chance',s.crit.toFixed(1)+'%')+row('Attack speed',s.aps.toFixed(2)+'/s')+'<div class="btns" style="margin-top:8px"><button class="btn" id="mSnd">SOUND<small>'+(S.snd?'ON':'OFF')+'</small></button><button class="btn" id="mR">RESET<small>progress</small></button></div><div class="note">Nova Loot v'+V+'</div>',false,'nh');
   $('mSnd').onclick=()=>{S.snd=!S.snd;save();if(S.snd)ac();heroM()};let arm=false;$('mR').onclick=e=>{if(!arm){arm=true;e.currentTarget.innerHTML='TAP AGAIN<small>to confirm</small>';return}const snd=S.snd;S=JSON.parse(JSON.stringify(DEF));S.snd=snd;save();B.wave=0;B.en=null;B.mode='advance';B.hero.hp=stats().hp;gear();hud();closeM()}}
 const TK=()=>'<img class="tki" alt="" src="'+(A.i_ticket||A.n_summon)+'">';
 const skImg=id=>{const ic=skIcon(id);return '<img alt="" src="'+ic.src+'"'+(ic.f?' style="filter:'+ic.f+'"':'')+'>'};
@@ -479,10 +501,28 @@ function doSummon(n,free){if(free){if(freeLeft()<=0)return;S.fr.n++;n=1}
       openM('SUMMON','<div class="row"><span class="tx">Missing '+miss+' ticket'+(miss>1?'s':'')+'<small>Buy '+miss+' for '+cost+' gems? (100 gems = 1 ticket)</small></span></div><div class="btns"><button class="btn" id="mN">CANCEL</button><button class="btn go" id="mY">BUY + SUMMON</button></div>',false,'ns');
       $('mN').onclick=summonM;$('mY').onclick=()=>{if(S.gems<cost)return;S.gems-=cost;S.tk+=miss;doSummon(n)};return}
     S.tk-=n}
-  const res=[];for(let i=0;i<n;i++)res.push(pull());SFX.rare();save();hud();
-  openM('SUMMON RESULT','<div class="sres" style="grid-template-columns:repeat('+Math.min(5,Math.max(3,n))+',1fr)">'+res.map((x,i)=>'<div class="sr r'+x.g+'" style="animation-delay:'+(i*0.07)+'s">'+skImg(x.id)+'<b>'+x.st+'</b></div>').join('')+'</div>'+(n===1?'<div class="ctr" style="font-weight:700;color:'+RAR[res[0].g].c+'">'+SK[res[0].id].n+' · '+RAR[res[0].g].n+'</div>':'')+'<div class="btns" style="margin-top:8px"><button class="btn" id="mK">SKILLS</button><button class="btn go" id="mO">AGAIN</button></div>',false,'ns');
-  $('mK').onclick=skillsM;$('mO').onclick=summonM}
-function summonM(){const f=freeLeft();openM('SUMMON',(A.summon_bn?'<img alt="" src="'+A.summon_bn+'" style="display:block;width:100%;border-radius:10px;margin:0 0 6px">':'<img alt="" src="'+A.n_summon+'" style="display:block;width:96px;margin:2px auto 6px">')+row('Skill tickets',TK()+S.tk)+row('Gems','<img class="tki" alt="" src="'+A.i_gem+'">'+fmt(S.gems))+
+  const res=[];for(let i=0;i<n;i++)res.push(pull());save();hud();
+  const cellH=(x,c)=>'<div class="sr r'+x.g+' '+c+'" style="--c:'+RAR[x.g].c+'">'+skImg(x.id).replace('<img','<img class="ic"')+'<b>'+x.st+'</b></div>';
+  const btns='<div class="btns" style="margin-top:8px"><button class="btn" id="mK">SKILLS</button><button class="btn go" id="mO">AGAIN</button></div>';
+  const grid=c=>'<div class="sres'+(n===1?' one':'')+'" id="smr" style="grid-template-columns:repeat('+Math.min(5,Math.max(3,n))+',1fr)">'+res.map(x=>cellH(x,c)).join('')+'</div><div class="smn" id="smn"></div>';
+  const best=res.reduce((a,b)=>b.g>a.g?b:a),nameOf=x=>'<span style="color:'+RAR[x.g].c+'">'+SK[x.id].n+' · '+RAR[x.g].n+'</span>';
+  let tok=-1,fin=false;const ok=()=>tok===smTok&&!!$('smr');
+  const finish=()=>{if(fin||!ok())return;fin=true;smTok++;$('smr').innerHTML=res.map(x=>cellH(x,x.g>=3?'hi':'')).join('');$('smn').innerHTML=nameOf(n===1?res[0]:best)+(n>1?' <small style="opacity:.7">best</small>':'');const v=$('smv');if(v){v.classList.remove('go');const t=v.querySelector('.tap');if(t)t.remove();$('smp').style.display='none'}
+    if($('smsp'))$('smsp').remove();M.dataset.lock='';SH.insertAdjacentHTML('afterbegin','<button class="x" id="mX" aria-label="Close"></button>');$('mX').onclick=closeM;SH.querySelector('.wb').insertAdjacentHTML('beforeend',btns);$('mK').onclick=skillsM;$('mO').onclick=summonM};
+  if(!A.sm_bg||!A.sm_c7){SFX.rare();openM('SUMMON RESULT',smStage()+grid(''),true,'ns');tok=smTok;finish();return}
+  openM('SUMMON',smStage(true)+grid('wait')+'<div id="smsp" style="height:64px"></div>',true,'ns');tok=smTok;SH.querySelector('.wb').onclick=e=>{if(!e.target.closest('.btn'))finish()};
+  const v=$('smv'),pb=$('smp'),cells=[...SH.querySelectorAll('.sr')];v.classList.add('go');SFX.od();
+  const play=(im,pre,cnt,ms,cb)=>{let k=0;const st=()=>{if(!ok())return;if(k>=cnt){cb&&cb();return}im.src=A[pre+k];k++;setTimeout(st,ms)};st()};
+  const reveal=i=>{if(!ok())return;const c=cells[i],x=res[i];c.classList.remove('wait');c.classList.add('cap');c.insertAdjacentHTML('beforeend','<img class="cp" alt="">');SFX.crate();
+    play(c.querySelector('.cp'),'sm_c',8,n===1?70:42,()=>{if(!ok())return;const cp=c.querySelector('.cp');if(cp)cp.remove();c.classList.remove('cap');c.classList.add('done');if(x.g>=3)c.classList.add('hi');
+      c.insertAdjacentHTML('beforeend','<img class="rv" alt="" style="filter:'+['grayscale(1) brightness(1.2)','hue-rotate(-65deg)','hue-rotate(25deg)','hue-rotate(95deg) saturate(1.3)','none'][x.g]+'">');const rv=c.querySelector('.rv');
+      if(x.g>=3)SFX.rare();else SFX.coin();if(n===1||x.g>=3)$('smn').innerHTML=nameOf(x);
+      play(rv,x.g>=4?'sm_g':'sm_r',4,x.g>=4?110:80,()=>{rv.remove();if(i===n-1)setTimeout(finish,250)})})};
+  setTimeout(()=>{if(!ok())return;pb.style.display='block';play(pb,'sm_p',8,85,()=>{pb.style.display='none'});
+    setTimeout(()=>{if(!ok())return;SFX.nova();v.classList.add('fl','shk2')},340);
+    setTimeout(()=>{if(!ok())return;v.classList.remove('go');cells.forEach((c,i)=>setTimeout(()=>reveal(i),i*(n>1?150:0)))},560)},420)}
+const smStage=tap=>A.sm_bg?'<div class="smv" id="smv" style="background-image:url('+A.sm_bg+')"><img class="sw" alt="" src="'+A.sm_p1+'"><img class="sw2" alt="" src="'+A.sm_p2+'"><img class="pb" id="smp" alt="">'+(tap?'<div class="tap">TAP TO SKIP</div>':'')+'</div>':'<img alt="" src="'+(A.summon_bn||A.n_summon)+'" style="display:block;width:100%;border-radius:10px;margin:0 0 6px">';
+function summonM(){const f=freeLeft();openM('SUMMON',smStage()+row('Skill tickets',TK()+S.tk)+row('Gems','<img class="tki" alt="" src="'+A.i_gem+'">'+fmt(S.gems))+
   '<button class="btn'+(f>0?' go':'')+'" id="mF" style="width:100%;margin-top:4px"'+(f>0?'':' disabled')+'>FREE SUMMON<small>'+f+' / 2 left today</small></button>'+
   '<div class="btns" style="margin-top:6px"><button class="btn gold" id="m1">SUMMON ×1<small>'+TK()+'1 ticket</small></button><button class="btn gold" id="m10">SUMMON ×10<small><img class="tki" alt="" src="'+(A.i_ticket10||A.i_ticket||A.n_summon)+'">10 tickets</small></button></div>'+
   '<div class="note">Missing tickets are bought with gems: 100 gems = 1 ticket. Every skill comes in 5 grades: Common 45% · Uncommon 30% · Rare 17% · Epic 6.5% · Legendary 1.5%. A higher grade makes the skill stronger, duplicates level it up.</div>',false,'ns');
