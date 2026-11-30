@@ -57,6 +57,9 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 
 - v0.20.1 (30 nov): erou +10 % (`hh=147.4*U`), glonțul și flacăra puștii mutate cu el.
 
+- v0.21.0 (30 nov): **PETS** (`tools/art13.py`; originale `art/pet_*.png`): 6 pets `PT` – Robo-Pup (+ATK, mușcă), Volt Cat (+crit, gheare), Hover Owl (+viteză, zboară, rază), Scrap Drake (foc 200 %), Nano Slime (vindecă), Shell Turtle (+HP, blochează o lovitură). Cadre `pt_<id>0..7` (0-3 mers, 4-7 atac), iconițe `pi_<id>` făcute de mine din rama pozei 100 + pet-ul (iconițele lui ChatGPT nu se potriveau). `S.pets`, `S.pet` (1 echipat), `S.petAuto`, `petM()` = grad × nivel ca la skill-uri. Summon pets: 3 tichete / pet (×1, ×10), grade până la Mythic. Toți primesc Robo-Pup Common.
+- v0.21.0 (cerut de Marius): pagina HERO are tab-uri **HERO · DRONE · PETS** (`hTabs`, `htWire`). Bara de jos: **EVENTS · SUMMON · HERO (mijloc) · SKILLS · DUNGEONS**. EVENTS și DUNGEONS = ferestre „COMING SOON” (`eventsM`, `dungeonM`), iconițele lor sunt provizorii (n_battle / n_drones) până vine poza 101.
+
 **Urmează:**
 1. Marius spune cum se simte mega bossul (mărime, cât de greu e, recompense) și animațiile noi.
 2. Mers 8 cadre și pentru monștrii Lv 2 / Lv 3 (planșe noi, dacă vrea Marius).
@@ -72,7 +75,7 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 ## Planșe cerute lui Marius și încă neprimite (cum se taie când vin)
 Toate 1536x1024 dacă nu scrie altfel; personaje/iconițe pe verde, efecte pe negru. Prompturile sunt în chatul din 30 nov (numerotate).
 
-- **93-100 PETS** (cerut de Marius 30 nov): 93 = cele 6 pets una lângă alta (doar referință); 94 ROBO-PUP, 95 VOLT CAT, 96 HOVER OWL, 97 SCRAP DRAKE, 98 NANO SLIME, 99 SHELL TURTLE = câte 8 cadre 4×2 (1-4 mers/zbor, 5-8 atac/abilitate), pe verde, 1536x1024; 100 = iconițele lor 3×2. Sistemul de pets (summon/grade/bonusuri) încă nefăcut – de făcut când vin pozele.
+- **101 – iconițele EVENTS și DUNGEONS** pentru bara de jos (1536x1024, pe verde, 2 iconițe în stilul `navicons.png`) → `n_events`, `n_dungeons`.
 
 ## Cum continui într-un chat nou
 Marius scrie „continuăm Nova Loot”. Claude: atașează repository-ul `mariussima0077-cell/nova-loot` (push), citește `CLAUDE.md` + acest fișier, lucrează în `src/template.html`, construiește cu `python3 src/build.py X.Y.Z`, testează cu `tools/t.py` (scrie capturi; are nevoie de `out/index.html` – vezi calea din script), urcă pe `main`. Pozele noi: copiate în `art/`, tăiate cu un script nou în `tools/` (model: `art4.py`), adăugate în `src/art.json`.

@@ -212,6 +212,7 @@ button:active{transform:scale(.94)}
 .smn{text-align:center;font-weight:700;min-height:20px;margin-bottom:4px}
 /* v0.14.0 – 4 skill-uri echipate */
 #skills{gap:5px;right:6px}.sk{width:46px;height:46px}.sk .cd{inset:5px;font-size:14px}.sk.none{opacity:.35}.sk.none img{filter:grayscale(1) brightness(.6)}
+.htabs{display:flex;gap:4px;margin:0 0 8px}.htb{flex:1;height:34px;border-radius:8px;border:1px solid #2f4f8a;background:#0d1838;color:#8fb6ff;font:600 13px Rajdhani,sans-serif;letter-spacing:1px}.htb.on{background:#123d6b;border-color:#27e0f0;color:#fff;box-shadow:0 0 8px rgba(39,224,240,.45)}
 </style>
 </head>
 <body>
@@ -253,11 +254,11 @@ button:active{transform:scale(.94)}
     <div id="chips"><button class="chip" id="bc">CRATE<small id="bcs">Lv 1</small></button><button class="chip" id="ba">AUTO OPEN<small id="bas">OFF</small></button></div>
   </div>
   <div id="nav">
-    <button class="nb" id="nh" aria-label="Hero"><img data-i="n_hero" alt=""><span>HERO</span></button>
+    <button class="nb" id="nb" aria-label="Events"><img data-i="n_battle" alt=""><span>EVENTS</span></button>
     <button class="nb" id="ns" aria-label="Summon"><img data-i="n_summon" alt=""><span>SUMMON</span></button>
-    <button class="nb" id="nb" aria-label="Battle"><img data-i="n_battle" alt=""><span>BATTLE</span></button>
+    <button class="nb" id="nh" aria-label="Hero"><img data-i="n_hero" alt=""><span>HERO</span></button>
     <button class="nb" id="nk" aria-label="Skills"><img data-i="n_skills" alt=""><span>SKILLS</span></button>
-    <button class="nb" id="nd" aria-label="Drones"><img data-i="n_drones" alt=""><span>DRONES</span></button>
+    <button class="nb" id="nd" aria-label="Dungeons"><img data-i="n_drones" alt=""><span>DUNGEONS</span></button>
   </div>
   <div id="modal"><div id="sheet"></div></div>
   <div id="load"><div id="lbg"></div><div id="lsw"></div><div id="lb"><div id="lbf"></div></div><div id="tts">TAP TO START</div><div id="upd"><div id="updt"></div><div id="updf"></div></div><div id="lver"></div></div>
@@ -300,11 +301,12 @@ const ico=id=>'<svg viewBox="0 0 24 24">'+slotOf(id).p+'</svg>';
 
 const V='__VER__';
 const KEY='novaloot_v1';
-const DEF={gold:0,gems:50,keys:30,lvl:1,xp:0,stage:0,gear:{},crate:1,drone:1,auto:false,autoSk:true,seen:false,snd:true,spd:1,tk:5,core:10,deq:['ion',null,null],dautoEq:true,sk:{nova:{g:0,c:0,l:1},od:{g:0,c:0,l:1}},eq:['nova','od',null,null],autoEq:true,fr:{d:'',n:0}};
+const DEF={gold:0,gems:50,keys:30,lvl:1,xp:0,stage:0,gear:{},crate:1,drone:1,auto:false,autoSk:true,seen:false,snd:true,spd:1,tk:5,core:10,deq:['ion',null,null],dautoEq:true,sk:{nova:{g:0,c:0,l:1},od:{g:0,c:0,l:1}},eq:['nova','od',null,null],autoEq:true,fr:{d:'',n:0},pets:{pup:{g:0,c:0,l:1}},pet:'pup',petAuto:true};
 let S=JSON.parse(JSON.stringify(DEF));
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 if(S.core==null)S.core=10+3*(S.drone-1);
 if(!Object.keys(S.sk).some(id=>id in{ion:1,emp:1,mines:1,nano:1,guard:1,link:1})){S.sk.ion={g:0,c:0,l:1};if(!S.deq||!S.deq.some(Boolean))S.deq=['ion',null,null]}
+if(!S.pets){S.pets={pup:{g:0,c:0,l:1}};S.pet='pup'}if(S.petAuto===undefined)S.petAuto=true;
 if(!Array.isArray(S.eq))S.eq=[];while(S.eq.length<4)S.eq.push(null);S.eq.length=4;if(S.autoEq===undefined)S.autoEq=true;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
@@ -329,8 +331,18 @@ const dPre=(k=dForm())=>{for(let i=k;i>0;i--)if(IM['d'+i+'_7'])return ['d'+i+'_'
 const DSZ=[1,1.12,1.12,1.2,1.42],DMZ=[[0.38,0.5],[0.45,0.2],[0.47,0.25],[0.47,0.22],[0.46,0.33]];
 const droneCost=()=>2+Math.floor(S.drone*0.35);
 const droneMul=(l=S.drone)=>(0.3+0.04*(l-1))*(1+0.15*dForm(l));
+/* v0.21.0: PETS – un pet echipat merge lângă erou: bonus pasiv + atac / abilitate la fiecare cd secunde; grade Common→Mythic, dublurile dau nivel (max 10) */
+const PT={pup:{n:'Robo-Pup',cd:3,h:52,d:m=>'+'+Math.round(10*m)+'% ATK · bite '+Math.round(80*m)+'% damage every 3s'},
+cat:{n:'Volt Cat',cd:2.5,h:50,d:m=>'+'+(3*m).toFixed(1)+'% crit · claws '+Math.round(60*m)+'% damage every 2.5s'},
+owl:{n:'Hover Owl',cd:2,h:44,fly:1,d:m=>'+'+Math.round(6*m)+'% attack speed · beam '+Math.round(50*m)+'% damage every 2s'},
+drake:{n:'Scrap Drake',cd:4,h:60,d:m=>'Fire breath '+Math.round(200*m)+'% damage every 4s'},
+slime:{n:'Nano Slime',cd:5,h:40,d:m=>'Heals the hero '+Math.min(30,Math.round(4*m))+'% health every 5s'},
+turtle:{n:'Shell Turtle',cd:8,h:48,d:m=>'+'+Math.round(15*m)+'% health · blocks 1 hit every 8s'}};
+const PTIDS=Object.keys(PT),petM=id=>{const o=S.pets[id];return o?SKG[o.g||0]*(1+0.1*(o.l-1)):1};
+function petAutoEq(){const top=Object.keys(S.pets).filter(id=>PT[id]).sort((a,b)=>petM(b)-petM(a)||PTIDS.indexOf(a)-PTIDS.indexOf(b))[0];if(top)S.pet=top}
 function stats(g){g=g||S.gear;let atk=8+2*S.lvl,hp=80+20*S.lvl,crit=5,spd=0;
   for(const k in g){const it=g[k];if(!it)continue;if(slotOf(it.s).t==='atk')atk+=it.v;else hp+=it.v;if(it.b==='crit')crit+=it.bv;if(it.b==='spd')spd+=it.bv}
+  {const p=S.pet&&S.pets&&S.pets[S.pet]?S.pet:null,m=p?petM(p):0;if(p==='pup')atk*=1+0.1*m;if(p==='cat')crit+=3*m;if(p==='owl')spd+=6*m;if(p==='turtle')hp*=1+0.15*m;atk=Math.round(atk);hp=Math.round(hp)}
   crit=Math.min(crit,75);return{atk:atk,hp:hp,crit:crit,spd:spd,aps:1.2*(1+spd/100),power:Math.round(atk*5*(1+crit/100)*(1+spd/100)+hp)}}
 let ST=stats();
 
@@ -339,7 +351,7 @@ const cv=$('cv'),cx=cv.getContext('2d');
 let W=360,H=320,G=250,U=1,DPR=1;
 function resize(){const r=cv.parentElement.getBoundingClientRect();W=Math.max(200,r.width);H=Math.max(200,r.height);DPR=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);G=H*0.8;U=Math.min(1,Math.max(0.5,H/740))}
 const HX=()=>W*0.24;const FXT={io_s:0.3,mx:0.4,em:0.6,nr:0.85,ev:0.8,ex:0.6,nv:0.5,rx:0.34,rp:0.75,ob:0.8};
-const B={mode:'advance',wave:0,t:0,scroll:0,hero:{hp:0,max:1,at:0,cd:0,atT:0,hurt:0},en:null,pack:[],bolts:[],fx:[],nums:[],coins:[],beam:0,ebeam:0,dcd:1,sk:[2,4,6,8],dsk:[3,5,7],dq:[],guard:0,link:0,lm:0,od:0,shake:0,banner:null,spawn:0.8,deadT:0,ring:0,shield:0,surge:0,dfT:0,q:[]};
+const B={mode:'advance',wave:0,t:0,scroll:0,hero:{hp:0,max:1,at:0,cd:0,atT:0,hurt:0},en:null,pack:[],bolts:[],fx:[],nums:[],coins:[],beam:0,ebeam:0,dcd:1,sk:[2,4,6,8],dsk:[3,5,7],dq:[],pt:{cd:2,aT:0,hit:0},tblock:0,guard:0,link:0,lm:0,od:0,shake:0,banner:null,spawn:0.8,deadT:0,ring:0,shield:0,surge:0,dfT:0,q:[]};
 const PAL=[{a:'#0b1030',b:'#2a1e5c',n:'#27e0f0',g:'#161d48',f:'#141b44',k:'#1c2760'},{a:'#1a0b2e',b:'#5c1e4f',n:'#ff4fd8',g:'#24133c',f:'#1e1036',k:'#33184e'},{a:'#04201f',b:'#0e4a45',n:'#3ddc84',g:'#0b2626',f:'#082020',k:'#0f3533'},{a:'#200c08',b:'#5c2a1e',n:'#ffb02e',g:'#26130e',f:'#200f0b',k:'#391b13'}];
 const stars=[];for(let i=0;i<46;i++)stars.push([Math.random(),Math.random()*0.62,0.6+Math.random()*1.2,Math.random()*6]);
 function mkCity(n,minH,maxH){const a=[];let x=0;for(let i=0;i<n;i++){const w=30+Math.random()*46,h=minH+Math.random()*(maxH-minH),win=[];for(let k=0;k<4;k++)win.push([Math.random()*0.7+0.1,Math.random()*0.8+0.08]);a.push({x:x,w:w,h:h,win:win});x+=w+4+Math.random()*16}a.P=x;return a}
@@ -367,7 +379,7 @@ function hit(e,dmg,crit,c){if(!e||e.dead)return;dmg=Math.max(1,Math.round(dmg));
     addNum(e.x,eMid(e)-58*U,'+'+fmt(g),'#ffc83d',false);
     if(e.mega){S.keys+=15;S.gems+=30;S.tk+=6;S.core+=25;toast('Titan MK-'+(e.tier+1)+' down  +15 keys  +30 gems  +6 tickets  +25 cores','#ffb02e')}else if(e.type==='boss'){S.keys+=8;S.gems+=10;S.tk+=3;S.core+=8;toast('Boss down  +8 keys  +10 gems  +3 tickets  +8 cores','#ffb02e')}else if(Math.random()<0.5){S.keys++}
     hud()}}
-function heroHit(dmg){const h=B.hero;if(B.shield>0){addNum(HX(),G-120*U,'BLOCK','#7af3ff',false);return}dmg=Math.max(1,Math.round(dmg*(B.guard>0?0.5:1)*(0.9+Math.random()*0.2)));h.hp-=dmg;h.hurt=0.18;SFX.hurt();addNum(HX(),G-120*U,'-'+fmt(dmg),'#ff6b81',false);
+function heroHit(dmg){const h=B.hero;if(B.tblock>0){B.tblock=0;addNum(HX(),G-120*U,'BLOCK','#ffd34d',false);return}if(B.shield>0){addNum(HX(),G-120*U,'BLOCK','#7af3ff',false);return}dmg=Math.max(1,Math.round(dmg*(B.guard>0?0.5:1)*(0.9+Math.random()*0.2)));h.hp-=dmg;h.hurt=0.18;SFX.hurt();addNum(HX(),G-120*U,'-'+fmt(dmg),'#ff6b81',false);
   if(h.hp<=0){h.hp=0;SFX.dead();B.mode='dead';B.deadT=2;B.bolts.length=0;B.banner={text:'DEFEATED',t:1.8,c:'#ff6b81',sub:'Open crates to get stronger'}}}
 function cast(i,auto){const e=B.en,id=S.eq[i],k=SK[id],h=B.hero;if(!k||B.sk[i]>0||B.mode!=='fight'||!e||e.dead)return;if(auto&&id==='repair'&&h.hp>h.max*0.7)return;const m=skM(id);B.sk[i]=k.cd;
   if(id==='nova'){SFX.nova();B.shake=0.25;B.fx.push({k:'nv',x:e.x,y:eMid(e),s:200*U,t:0});hit(e,ST.atk*4*m,true,'#7af3ff');aoe(ST.atk*2*m)}
@@ -389,7 +401,7 @@ function dcast(i){const e=B.en,id=S.deq[i],k=SK[id],h=B.hero;if(!k||!S.sk[id]||B
   return true}
 function update(dt){B.t+=dt;const h=B.hero;h.max=ST.hp;if(h.hp>h.max)h.hp=h.max;
   if(B.banner){B.banner.t-=dt;if(B.banner.t<=0)B.banner=null}
-  for(let i=0;i<4;i++)B.sk[i]=Math.max(0,B.sk[i]-dt);B.od=Math.max(0,B.od-dt);B.shield=Math.max(0,B.shield-dt);B.dfT=Math.max(0,B.dfT-dt);B.surge=Math.max(0,B.surge-dt);B.guard=Math.max(0,B.guard-dt);B.link=Math.max(0,B.link-dt);for(let i=0;i<3;i++)B.dsk[i]=Math.max(0,B.dsk[i]-dt);B.shake=Math.max(0,B.shake-dt);B.ring=Math.max(0,B.ring-dt);
+  for(let i=0;i<4;i++)B.sk[i]=Math.max(0,B.sk[i]-dt);B.od=Math.max(0,B.od-dt);B.shield=Math.max(0,B.shield-dt);B.dfT=Math.max(0,B.dfT-dt);B.pt.aT=Math.max(0,B.pt.aT-dt);B.surge=Math.max(0,B.surge-dt);B.guard=Math.max(0,B.guard-dt);B.link=Math.max(0,B.link-dt);for(let i=0;i<3;i++)B.dsk[i]=Math.max(0,B.dsk[i]-dt);B.shake=Math.max(0,B.shake-dt);B.ring=Math.max(0,B.ring-dt);
   h.hurt=Math.max(0,h.hurt-dt);h.atT=Math.max(0,h.atT-dt);B.beam=Math.max(0,B.beam-dt);B.ebeam=Math.max(0,B.ebeam-dt);
   const e=B.en;if(e){e.hb=Math.max(0,(e.hb||0)-dt);e.hurt=Math.max(0,e.hurt-dt);e.aT=Math.max(0,e.aT-dt);e.at+=dt}
   if(B.mode==='dead'){B.deadT-=dt;if(B.deadT<=0){B.mode='advance';B.wave=0;B.en=null;B.pack=[];h.hp=h.max;B.spawn=0.5;hud()}}
@@ -410,7 +422,12 @@ function update(dt){B.t+=dt;const h=B.hero;h.max=ST.hp;if(h.hp>h.max)h.hp=h.max;
         if(h.cd<=0){h.cd=1/ST.aps;h.atT=0.24;SFX.shoot();B.bolts.push({x:HX()+70*U,y:G-77*U})}
         B.dcd-=dt;if(B.dcd<=0){B.dcd=DFORM[dForm()].r;B.beam=0.16;B.dfT=0.3;SFX.drone();hit(e,ST.atk*droneMul(),false,'#7af3ff')}
         if(S.autoSk){for(let i=0;i<4;i++)if(B.sk[i]<=0)cast(i,true)}
-        for(let i=0;i<3;i++)if(B.dsk[i]<=0&&S.deq[i]&&!dcast(i))B.dsk[i]=0.5}}}
+        for(let i=0;i<3;i++)if(B.dsk[i]<=0&&S.deq[i]&&!dcast(i))B.dsk[i]=0.5
+        {const P=B.pt,id=S.pet;if(id&&PT[id]&&S.pets[id]){P.cd-=dt;if(P.cd<=0&&!(id==='slime'&&h.hp>h.max*0.9)){P.cd=PT[id].cd;P.aT=0.5;P.hit=1}
+          if(P.hit&&P.aT<=0.25){P.hit=0;const m=petM(id),pp=B.ppos||{x:HX()-60*U,y:G-40*U};
+            if(id==='slime'){const v=h.max*Math.min(0.3,0.04*m);h.hp=Math.min(h.max,h.hp+v);addNum(HX(),G-130*U,'+'+fmt(v),'#3ddc84',false)}
+            else if(id==='turtle'){B.tblock=1;addNum(pp.x,pp.y-30*U,'GUARD','#ffd34d',false)}
+            else hit(e,ST.atk*({pup:0.8,cat:0.6,owl:0.5,drake:2}[id])*m,false,{pup:'#7af3ff',cat:'#d08bff',owl:'#9ff3ff',drake:'#ffb02e'}[id])}}}}}}
   for(let i=B.dq.length-1;i>=0;i--){const q=B.dq[i];q.t-=dt;if(q.t<=0){B.dq.splice(i,1);const t=B.en;if(t&&!t.dead){B.dfT=0.2;SFX.drone();if(IM.io_b3&&B.dmz)B.fx.push({k:'io',x:B.dmz.x,y:B.dmz.y,t:0,d:q.d});else{B.beam=0.1;hit(t,q.d,false,'#7af3ff')}}}}
   for(let i=B.bolts.length-1;i>=0;i--){const b=B.bolts[i];b.x+=720*U*dt;const t=B.en;
     if(!t||t.dead){if(b.x>W+40)B.bolts.splice(i,1)}
@@ -446,6 +463,11 @@ function draw(){const p=PAL[Math.floor(S.stage/10)%PAL.length];cx.setTransform(D
   
   const e=B.en;
   if(B.beam>0&&e)beam(B.dmz?B.dmz.x:dx+20*U,B.dmz?B.dmz.y:dy+3*U,e.x,eMid(e),'c',15*U,B.beam>0.08);
+  /* pet */
+  {const id=S.pet;if(id&&PT[id]&&IM['pt_'+id+'7']){const P=B.pt,k=PT[id],px=hx-84*U,ph=k.h*U*1.75;let fr;
+    if(P.aT>0)fr=4+Math.min(3,Math.floor((1-P.aT/0.5)*4));else if(B.mode==='advance'||k.fly||id==='slime')fr=Math.floor(B.t*(B.mode==='advance'?10:6))%4;else fr=0;
+    const py=k.fly?G-118*U+Math.sin(B.t*3.5)*5*U:G+4*U;if(!k.fly&&id!=='pup'&&id!=='slime')shadow(px,ph*0.36);else{cx.fillStyle='rgba(0,0,0,.2)';cx.beginPath();cx.ellipse(px,G+2,14*U,3*U,0,0,7);cx.fill()}
+    spr('pt_'+id+fr,px,py+(k.fly?ph/2:0),ph,false,1);B.ppos={x:px,y:py-(k.fly?0:ph/2)}}}
   /* hero */
   shadow(hx,30*U);
   if(B.link>0&&IM.lk7){const im=IM['lk'+(Math.floor(B.t*12)%8)],lw=125*U,lh=lw*im.height/im.width;cx.save();cx.globalCompositeOperation='lighter';cx.globalAlpha=0.85;cx.drawImage(im,hx-lw/2,G+14*U-lh,lw,lh);cx.restore()}
@@ -508,7 +530,7 @@ function hud(){ST=stats();$('lvn').textContent=S.lvl;$('pwn').textContent=fmt(ST
   const need=xpNeed(S.lvl);$('xpf').style.width=(Math.min(100,S.xp/need*100)*0.905)+'%';$('xpt').textContent='XP '+fmt(S.xp)+' / '+fmt(need);
   $('stn').textContent='SECTOR '+(Math.floor(S.stage/10)+1)+'-'+(S.stage%10+1);
   const boss=S.stage%5===4;let p='';for(let i=0;i<5;i++)p+='<i class="'+(i<B.wave?'on ':'')+(boss&&i===4?'boss':'')+'"></i>';$('pips').innerHTML=p;
-  $('bcs').textContent='Lv '+S.crate;$('bc').classList.toggle('can',S.crate<CMAX&&S.gold>=crateCost());$('nd').classList.toggle('dot',S.drone<DMAX&&S.core>=droneCost());
+  $('bcs').textContent='Lv '+S.crate;$('bc').classList.toggle('can',S.crate<CMAX&&S.gold>=crateCost());$('nh').classList.toggle('dot',S.drone<DMAX&&S.core>=droneCost());
   const ba=$('ba');ba.classList.toggle('lock',S.lvl<5);ba.classList.toggle('on',S.auto&&S.lvl>=5);$('bas').textContent=S.lvl<5?'hero Lv 5':(S.auto?'ON':'OFF');
   fixEq();for(let i=0;i<4;i++){const b=$('sk'+i),im=b.firstElementChild,id=S.eq[i]||'';b.classList.toggle('none',!id);if(im.dataset.k!==id){im.dataset.k=id;if(id){const ic=skIcon(id);im.src=ic.src;im.style.filter=ic.f;b.setAttribute('aria-label',SK[id].n)}else{im.src=A.u_round||A.i_nova;im.style.filter=''}}}$('ns').classList.toggle('dot',freeLeft()>0);
   $('spd').textContent=S.spd>1?'×1.5':'×1';$('spd').classList.toggle('on',S.spd>1);$('ask').classList.toggle('on',S.autoSk);$('tap').classList.toggle('hint',!S.seen)}
@@ -543,8 +565,34 @@ $('ba').onclick=()=>{if(S.lvl<5){toast('Unlocks at hero Lv 5 — sell gear for X
 $('ask').onclick=()=>{S.autoSk=!S.autoSk;hud()};$('spd').onclick=()=>{S.spd=S.spd>1?1:1.5;hud();save()};
 for(let i=0;i<4;i++)$('sk'+i).onclick=()=>{if(!S.eq[i]){skillsM();return}cast(i)};
 setInterval(()=>{for(let i=0;i<4;i++){const b=$('sk'+i),w=B.sk[i]>0&&!!S.eq[i];b.classList.toggle('wait',w);if(w)b.lastElementChild.textContent=Math.ceil(B.sk[i])}},120);
-function heroM(){const s=ST;openM('HERO · UNIT-7','<img src="'+A.h_port+'" alt="" style="display:block;height:150px;margin:0 auto 8px;filter:drop-shadow(0 0 10px rgba(39,224,240,.45))">'+row('Level',S.lvl)+row('Power',fmt(s.power))+row('Attack',fmt(s.atk))+row('Health',fmt(s.hp))+row('Crit chance',s.crit.toFixed(1)+'%')+row('Attack speed',s.aps.toFixed(2)+'/s')+'<div class="btns" style="margin-top:8px"><button class="btn" id="mSnd">SOUND<small>'+(S.snd?'ON':'OFF')+'</small></button><button class="btn" id="mR">RESET<small>progress</small></button></div><div class="note">Nova Loot v'+V+'</div>',false,'nh');
-  $('mSnd').onclick=()=>{S.snd=!S.snd;save();if(S.snd)ac();heroM()};let arm=false;$('mR').onclick=e=>{if(!arm){arm=true;e.currentTarget.innerHTML='TAP AGAIN<small>to confirm</small>';return}const snd=S.snd;S=JSON.parse(JSON.stringify(DEF));S.snd=snd;save();B.wave=0;B.en=null;B.pack=[];B.mode='advance';B.hero.hp=stats().hp;gear();hud();closeM()}}
+const hTabs=c=>'<div class="htabs">'+[['h','HERO'],['d','DRONE'],['p','PETS']].map(t=>'<button class="htb'+(t[0]===c?' on':'')+'" data-h="'+t[0]+'">'+t[1]+(t[0]==='d'&&S.drone<DMAX&&S.core>=droneCost()?' •':'')+'</button>').join('')+'</div>';
+function htWire(){SH.querySelectorAll('.htb').forEach(b=>{b.onclick=()=>({h:heroM,d:droneM,p:petsM})[b.dataset.h]()})}
+function eventsM(){openM('EVENTS','<div style="text-align:center;padding:26px 8px"><div style="font-size:20px;color:#7af3ff;letter-spacing:2px">COMING SOON</div><div class="note" style="margin-top:10px">Limited-time events with special rewards will open here.</div></div>',false,'nb')}
+function dungeonM(){openM('DUNGEONS','<div style="text-align:center;padding:26px 8px"><div style="font-size:20px;color:#7af3ff;letter-spacing:2px">COMING SOON</div><div class="note" style="margin-top:10px">Dungeons will open here: special stages with extra rewards.</div></div>',false,'nd')}
+let selP='';
+function petPull(){const t=SKW.reduce((a,b)=>a+b,0);let r=Math.random()*t,g=0;for(let i=0;i<SKW.length;i++){if((r-=SKW[i])<0){g=i;break}}
+  const id=PTIDS[Math.random()*PTIDS.length|0],o=S.pets[id];let st='';
+  if(!o){S.pets[id]={g:g,c:0,l:1};st='NEW'}else if(g>(o.g||0)){o.g=g;st='GRADE UP'}else{o.c+=1+g;while(o.l<10&&o.c>=skNeed(o.l)){o.c-=skNeed(o.l);o.l++;st='LV '+o.l}}return{id:id,g:g,st:st}}
+function petSummon(n){const cost=n*3;if(S.tk<cost){toast('Need '+cost+' tickets — earn them from bosses and stages','#ff6b81');return}S.tk-=cost;
+  const res=[];for(let i=0;i<n;i++)res.push(petPull());if(S.petAuto)petAutoEq();ST=stats();save();hud();SFX.rare();
+  const best=res.reduce((a,b)=>b.g>a.g?b:a);
+  openM('PET SUMMON','<div class="sres'+(n===1?' one':'')+'" style="grid-template-columns:repeat('+Math.min(5,Math.max(3,n))+',1fr)">'+res.map(x=>'<div class="sr r'+x.g+(x.g>=3?' hi':'')+' done" style="--c:'+RAR[x.g].c+'"><img class="ic" alt="" src="'+A['pi_'+x.id]+'"><b>'+x.st+'</b></div>').join('')+'</div><div class="smn"><span style="color:'+RAR[best.g].c+'">'+PT[best.id].n+' · '+RAR[best.g].n+'</span></div><div class="btns" style="margin-top:8px"><button class="btn" id="mK">PETS</button><button class="btn go" id="mO">AGAIN</button></div>',false,'nh');
+  $('mK').onclick=petsM;$('mO').onclick=()=>petSummon(n)}
+function petsM(){if(!selP||!S.pets[selP])selP=S.pet||Object.keys(S.pets)[0];const cur=S.pet&&PT[S.pet]?S.pet:null;
+  const cell=id=>{const o=S.pets[id];return '<div class="sc '+(o?'r'+(o.g||0):'lock')+(id===selP?' pick':'')+'" data-p="'+id+'"><img alt="" src="'+A['pi_'+id]+'">'+(o?'<b>Lv '+o.l+(o.l<10?' · '+o.c+'/'+skNeed(o.l):'')+'</b>':'<b>?</b>')+(id===cur?'<i class="e">✓</i>':'')+'</div>'};
+  const k=PT[selP],o=S.pets[selP],g=o.g||0,on=selP===cur;
+  openM('PETS',hTabs('p')+(cur?'<div style="text-align:center;margin:2px 0 6px"><img alt="" src="'+A['pt_'+cur+'0']+'" style="height:92px;filter:drop-shadow(0 0 10px '+RAR[S.pets[cur].g||0].c+')"></div>':'')+
+   '<div class="sgrid" style="grid-template-columns:repeat(3,1fr)">'+PTIDS.map(cell).join('')+'</div>'+
+   '<div class="row"><span class="tx" style="color:'+RAR[g].c+'">'+k.n.toUpperCase()+' · '+RAR[g].n+'<small>'+k.d(petM(selP))+'</small></span></div>'+
+   '<div class="btns"><button class="btn'+(on?'':' go')+'" id="mPE"'+(on?' disabled':'')+'>'+(on?'EQUIPPED':'EQUIP')+'<small>'+(on?'follows the hero':'1 pet at a time')+'</small></button><button class="btn'+(S.petAuto?' go':'')+'" id="mPA">AUTO EQUIP<small>'+(S.petAuto?'ON · strongest':'OFF')+'</small></button></div>'+
+   '<div class="btns" style="margin-top:6px"><button class="btn gold" id="mP1">SUMMON ×1<small>'+TK()+'3 tickets</small></button><button class="btn gold" id="mP10">SUMMON ×10<small>'+TK()+'30 tickets</small></button></div>'+
+   '<div class="note">You have '+S.tk+' tickets. Pets come in 6 grades, Common to Mythic (0.3%). Duplicates level them up. The equipped pet fights next to the hero.</div>',false,'nh');
+  htWire();SH.querySelectorAll('.sc[data-p]').forEach(c=>{c.onclick=()=>{const id=c.dataset.p;if(!S.pets[id]){toast(PT[id].n+' — get it from Pet Summon','#8fb6ff');return}selP=id;petsM()}});
+  $('mPE').onclick=()=>{S.petAuto=false;S.pet=selP;B.pt.cd=1;ST=stats();save();hud();petsM()};
+  $('mPA').onclick=()=>{S.petAuto=!S.petAuto;if(S.petAuto)petAutoEq();ST=stats();save();hud();petsM()};
+  $('mP1').onclick=()=>petSummon(1);$('mP10').onclick=()=>petSummon(10)}
+function heroM(){const s=ST;openM('HERO · UNIT-7',hTabs('h')+'<img src="'+A.h_port+'" alt="" style="display:block;height:150px;margin:0 auto 8px;filter:drop-shadow(0 0 10px rgba(39,224,240,.45))">'+row('Level',S.lvl)+row('Power',fmt(s.power))+row('Attack',fmt(s.atk))+row('Health',fmt(s.hp))+row('Crit chance',s.crit.toFixed(1)+'%')+row('Attack speed',s.aps.toFixed(2)+'/s')+'<button class="btn gold" id="mPet" style="width:100%;margin-top:8px">PETS<small>'+(S.pet&&PT[S.pet]?PT[S.pet].n+' · '+RAR[S.pets[S.pet].g||0].n:'none')+'</small></button><div class="btns" style="margin-top:6px"><button class="btn" id="mSnd">SOUND<small>'+(S.snd?'ON':'OFF')+'</small></button><button class="btn" id="mR">RESET<small>progress</small></button></div><div class="note">Nova Loot v'+V+'</div>',false,'nh');
+  htWire();$('mPet').onclick=petsM;$('mSnd').onclick=()=>{S.snd=!S.snd;save();if(S.snd)ac();heroM()};let arm=false;$('mR').onclick=e=>{if(!arm){arm=true;e.currentTarget.innerHTML='TAP AGAIN<small>to confirm</small>';return}const snd=S.snd;S=JSON.parse(JSON.stringify(DEF));S.snd=snd;save();B.wave=0;B.en=null;B.pack=[];B.mode='advance';B.hero.hp=stats().hp;gear();hud();closeM()}}
 const CO=()=>A.i_core?'<img class="tki" alt="" src="'+A.i_core+'">':'';
 const TK=()=>'<img class="tki" alt="" src="'+(A.i_ticket||A.n_summon)+'">';
 const skImg=id=>{const ic=skIcon(id);return '<img alt="" src="'+ic.src+'"'+(ic.f?' style="filter:'+ic.f+'"':'')+'>'};
@@ -614,14 +662,14 @@ function dSkWire(){SH.querySelectorAll('.sc[data-d]').forEach(c=>{c.onclick=()=>
 function droneM(){const c=droneCost(),k=dForm(),f=DFORM[k],nx=DFORM[k+1],mx=S.drone>=DMAX,dp=dPre(k);
   const strip=DFORM.map((d,i)=>'<div style="flex:1;text-align:center;opacity:'+(i<=k?1:.45)+'"><img alt="" src="'+A[dPre(i)[0]+'0']+'" style="height:30px;'+(i>k?'filter:grayscale(1) brightness(.6)':'')+'"><div style="font-size:9px;color:'+(i===k?'#7af3ff':'#9aa6c8')+'">'+d.n+'</div><div style="font-size:9px;color:#9aa6c8">Lv '+d.lv+'</div></div>').join('');
   const evo=nx&&S.drone+1>=nx.lv;
-  openM('DRONE · '+f.n,'<div style="position:relative;height:84px;margin:4px auto 6px"><img alt="" src="'+A[dp[0]+'0']+'" style="display:block;height:84px;margin:0 auto"><img id="dEv" alt="" style="position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;mix-blend-mode:screen;pointer-events:none;display:none"></div><div style="display:flex;gap:2px;margin:0 0 8px">'+strip+'</div>'+row('Level',S.drone+(mx?' (MAX)':''))+row('Laser damage',Math.round(droneMul()*100)+'% ATK')+row('Fire rate','every '+f.r+'s')+(mx?'':row('Next level',Math.round(droneMul(S.drone+1)*100)+'% ATK'))+(nx?row('Next form',nx.n+' at Lv '+nx.lv):'')+row('Drone Cores',CO()+fmt(S.core))+
-   (mx?'':'<button class="btn '+(evo?'go':'gold')+'" id="mU" style="width:100%;margin-top:6px"'+(S.core<c?' disabled':'')+'>'+(evo?'EVOLVE':'UPGRADE')+'<small>'+CO()+fmt(c)+' cores</small></button>')+'<div style="font-size:10px;color:#9aa6c8;text-align:center;margin-top:6px">Cores: +3 every stage, +8 boss, +25 Titan</div>'+dSkHtml(),false,'nd');dSkWire();
+  openM('DRONE · '+f.n,hTabs('d')+'<div style="position:relative;height:84px;margin:4px auto 6px"><img alt="" src="'+A[dp[0]+'0']+'" style="display:block;height:84px;margin:0 auto"><img id="dEv" alt="" style="position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;mix-blend-mode:screen;pointer-events:none;display:none"></div><div style="display:flex;gap:2px;margin:0 0 8px">'+strip+'</div>'+row('Level',S.drone+(mx?' (MAX)':''))+row('Laser damage',Math.round(droneMul()*100)+'% ATK')+row('Fire rate','every '+f.r+'s')+(mx?'':row('Next level',Math.round(droneMul(S.drone+1)*100)+'% ATK'))+(nx?row('Next form',nx.n+' at Lv '+nx.lv):'')+row('Drone Cores',CO()+fmt(S.core))+
+   (mx?'':'<button class="btn '+(evo?'go':'gold')+'" id="mU" style="width:100%;margin-top:6px"'+(S.core<c?' disabled':'')+'>'+(evo?'EVOLVE':'UPGRADE')+'<small>'+CO()+fmt(c)+' cores</small></button>')+'<div style="font-size:10px;color:#9aa6c8;text-align:center;margin-top:6px">Cores: +3 every stage, +8 boss, +25 Titan</div>'+dSkHtml(),false,'nh');dSkWire();htWire();
   if(!mx)$('mU').onclick=()=>{if(S.core<c)return;S.core-=c;S.drone++;const nk=dForm();SFX.lvl();if(nk>k){SFX.rare();B.fx.push({k:'ev',x:0,y:0,s:150*U,t:0});toast('DRONE EVOLVED  '+DFORM[nk].n,'#7af3ff')}hud();save();droneM();if(nk>k&&A.ev7){const im=$('dEv');let j=0;im.style.display='block';const st=()=>{if(!im.isConnected)return;if(j>7){im.style.display='none';return}im.src=A['ev'+j];j++;setTimeout(st,95)};st()}}}
 function crateM(){const c=crateCost(),w=crateW(S.crate),w2=crateW(S.crate+1),t=w.reduce((a,b)=>a+b,0),t2=w2.reduce((a,b)=>a+b,0);let o='';
   RAR.forEach((r,i)=>{const p=w[i]/t*100,p2=w2[i]/t2*100;o+='<div class="odd"><span style="color:'+r.c+'">'+r.n+'</span><div class="bar"><i style="width:'+Math.max(p>0?2:0,p)+'%;background:'+r.c+'"></i></div><span class="'+(p2>p?'up':'')+'">'+(p===0?'0':p<1?p.toFixed(2):p<10?p.toFixed(1):p.toFixed(0))+'%</span></div>'});
   const cm=S.crate>=CMAX;openM('SUPPLY CRATE · Lv '+S.crate+(cm?' (MAX)':''),o+'<button class="btn gold" id="mU" style="width:100%;margin-top:8px"'+(S.gold<c||cm?' disabled':'')+'>UPGRADE<small>'+(cm?'max level':fmt(c)+' gold · better drop rates')+'</small></button><div class="note">Epic unlocks at Lv 3, Legendary at Lv 8, Mythic at Lv 15 (very rare). Max Lv '+CMAX+'. Gear level follows the hero level.</div>');
   $('mU').onclick=()=>{if(S.gold<c||cm)return;S.gold-=c;S.crate++;SFX.lvl();hud();save();crateM()}}
-$('bc').onclick=crateM;$('nh').onclick=heroM;$('ns').onclick=summonM;$('nk').onclick=skillsM;$('nd').onclick=droneM;$('nb').onclick=closeM;
+$('bc').onclick=crateM;$('nh').onclick=heroM;$('ns').onclick=summonM;$('nk').onclick=skillsM;$('nd').onclick=dungeonM;$('nb').onclick=eventsM;
 document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('.slot');if(!s)return;const it=S.gear[s.dataset.s];if(!it){toast(slotOf(s.dataset.s).n+' — open crates to find one','#8fb6ff');return}openM(slotOf(it.s).n.toUpperCase(),'<div style="width:62%;margin:0 auto">'+card(it)+'</div>')});
 setInterval(hud,500);
 
