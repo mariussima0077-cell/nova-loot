@@ -178,6 +178,13 @@ button:active{transform:scale(.94)}
 .ctr{text-align:center}
 .row:has(.tx){padding:9px 18px}
 #spd{height:26px;padding:0 10px;border-radius:13px;border:1.5px solid #2b3a7c;background:rgba(8,13,40,.82);color:#7f8fc4;font:700 13px Rajdhani,sans-serif}#spd.on{border-color:#ffb02e;color:#ffd98a}
+/* v0.11.1 – scrisul ramane in interiorul ramelor */
+.btn{line-height:1;white-space:nowrap}.btn:has(small){font-size:15px}.btn small{font-size:10px;margin-top:3px;line-height:1}.btn small .tki{height:12px;vertical-align:-2px}
+#mY{font-size:14px;letter-spacing:.3px}
+.row{padding:4px 24px}.row b{display:flex;align-items:center;gap:5px}.row b img{width:auto;height:28px;margin:0;vertical-align:0}
+.row:has(.tx){padding:10px 24px 13px;min-height:58px}.row .tx small{font-size:11px;margin-top:3px;line-height:1.15}
+.sc b,.sr b{left:12%;right:12%;bottom:7%;background:rgba(3,6,20,.8);border-radius:6px;line-height:13px;font-size:10px;text-shadow:none}
+.card{padding-left:12px;padding-right:12px}.card .nm{font-size:13px}
 </style>
 </head>
 <body>
@@ -255,7 +262,7 @@ const skIcon=id=>A['sk_'+id]?{src:A['sk_'+id],f:''}:{src:A[SK[id].ic],f:SK[id].h
 const slotOf=id=>SLOTS.find(s=>s.id===id);
 const ico=id=>'<svg viewBox="0 0 24 24">'+slotOf(id).p+'</svg>';
 
-const V='0.11.0';
+const V='0.11.1';
 const KEY='novaloot_v1';
 const DEF={gold:0,gems:50,keys:30,lvl:1,xp:0,stage:0,gear:{},crate:1,drone:1,auto:false,autoSk:true,seen:false,snd:true,spd:1,tk:5,sk:{nova:{g:0,c:0,l:1},od:{g:0,c:0,l:1}},eq:['nova','od'],fr:{d:'',n:0}};
 let S=JSON.parse(JSON.stringify(DEF));

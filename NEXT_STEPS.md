@@ -5,7 +5,7 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 - Aplicația Android: `android-app/` (Capacitor 8, `com.novaloot.game`, pe tot ecranul, deschide adresa de mai sus) – se construiește singură cu `.github/workflows/android.yml` → pagina **Releases** (`NovaLoot-test-N.apk`).
 - Construire joc: `python3 src/build.py X.Y.Z` → `index.html` + `version.json`.
 
-## Notița curentă (30 nov 2026, v0.11.0)
+## Notița curentă (30 nov 2026, v0.11.1)
 **Făcut:**
 - Erou Unit-7 (alergare 8, atac 4, idle 4, înfrângere 4), drona Bolt, lada (4 cadre), fundal Neon City (recolorat pe sectoare).
 - Scrap Bot / Void Crawler Lv 1-3 (Sector 1/2/3, apoi ciclu), boss Warden MK-1.
@@ -24,12 +24,15 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 
 - v0.11.0 (30 nov): **pozele 36, 37, 38 puse în joc** (`tools/art5.py`; originale `art/icons2.png`, `art/skillfx2.png`, `art/summon.png`). Iconițe proprii pentru Rocket Barrage / Energy Shield / Repair Pulse / Orbital Strike (`sk_*`), tichet (`i_ticket`) și pachet de tichete (`i_ticket10`, pe butonul ×10), banner în pagina SUMMON (`summon_bn`). Efecte noi în luptă: rachetele zboară de la erou la monstru (`rk`) și explodează (`rx`), scutul e sfera hexagonală (`sh0/sh1`), Repair = cercul verde cu plusuri (`rp0/rp1`), Orbital = fascicul subțire apoi gros (`ob0/ob1`), lovitura vine când cade fasciculul gros. Duratele efectelor: `FXT`.
 
+- v0.11.1 (30 nov): **scrisul verificat pe toate paginile** – textul butoanelor cu două rânduri, valorile din rânduri (tichete, gems), rândul skill-ului ales, „BUY + SUMMON”, etichetele de sub skill-uri și numele pieselor nu mai ies peste rame (bloc CSS „v0.11.1” la sfârșitul `<style>`).
+
 **Urmează:**
-1. Marius face pozele 33 (erou tras 8 cadre) și 31 (portret mare erou); eu le pun în joc.
-2. Marius spune dacă mărimea eroului (+10 %) și a dronei (+5 %) e bună.
-3. Muzică de fundal: trebuie un fișier audio.
-4. Echilibrul luptei și al summon-ului (șanse, câte tichete se câștigă).
-5. Pentru Google Play mai târziu: cheie de semnare nouă + secretele GitHub, cont Play, fișă magazin.
+1. Marius face pozele 33, 31 și 40-46 (prompturi date în chat pe 30 nov); eu le pun în joc.
+2. **Mega boss Lv 1/2/3** (cerut de Marius): „Titan MK-1/2/3”, apare la sfârșitul sectorului (stage X-10?) – de stabilit cu Marius când vin pozele; Warden rămâne boss de stage.
+3. Marius spune dacă mărimea eroului (+10 %) și a dronei (+5 %) e bună.
+4. Muzică de fundal: trebuie un fișier audio.
+5. Echilibrul luptei și al summon-ului (șanse, câte tichete se câștigă).
+6. Pentru Google Play mai târziu: cheie de semnare nouă + secretele GitHub, cont Play, fișă magazin.
 
 **Lipsesc poze:**
 - 33 (erou tras 8 cadre), 31 (portret mare erou).
@@ -40,6 +43,10 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 Toate 1536x1024 dacă nu scrie altfel; personaje/iconițe pe verde, efecte pe negru. Prompturile sunt în chatul din 30 nov (numerotate).
 - **33 – erou tras, 8 cadre** (4×2): aim, glow, fire, recul max, 2× revenire, aproape aim, aim. → `h_atk0..7` (acum sunt 4: `h_atk0..3`; în `draw()` schimbă `Math.min(3,...*4)` în `Math.min(7,...*8)`). Taie cu `frames()` + ancoră `feet`, canvas înalt 426 px (ca în `art2.py`).
 - **31 – portret mare erou** 1024×1536 pe verde → `h_port` în `heroM()`.
+- **40 / 41 / 42 – Mega boss Titan MK-1 / MK-2 / MK-3** pe verde, 4×2 (8 cadre): idle ×4, charge, fire, hurt, destroyed → `mb1_0..7`, `mb2_*`, `mb3_*`. Înalt (mech în picioare), ~200*U în joc.
+- **43 – Scrap Bot mers 8 cadre** (4×2), **44 – Void Crawler mers 8 cadre** (4×2) → `s_walk0..7`, `v_walk0..7` (acum 4; în `draw()` `%4` → `%8`). Lv 2/3: aceeași planșă recolorată din cod sau planșe noi mai târziu.
+- **45 – ladă deschidere 8 cadre** (4×2) → `c_0..7` (acum 4).
+- **46 – explozie 8 cadre** pe negru (4×2) → `ex0..7` (acum 4).
 - Opțional: boss Lv 2 / Lv 3 (aceeași planșă 3×2 ca `art/boss.png`), fundaluri pe sector.
 
 ## Cum continui într-un chat nou
