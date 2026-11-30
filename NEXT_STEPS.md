@@ -5,7 +5,7 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 - Aplicația Android: `android-app/` (Capacitor 8, `com.novaloot.game`, pe tot ecranul, deschide adresa de mai sus) – se construiește singură cu `.github/workflows/android.yml` → pagina **Releases** (`NovaLoot-test-N.apk`).
 - Construire joc: `python3 src/build.py X.Y.Z` → `index.html` + `version.json`.
 
-## Notița curentă (30 nov 2026, v0.15.2)
+## Notița curentă (30 nov 2026, v0.16.0)
 **Făcut:**
 - Erou Unit-7 (alergare 8, atac 4, idle 4, înfrângere 4), drona Bolt, lada (4 cadre), fundal Neon City (recolorat pe sectoare).
 - Scrap Bot / Void Crawler Lv 1-3 (Sector 1/2/3, apoi ciclu), boss Warden MK-1.
@@ -42,6 +42,8 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 
 - v0.15.2 (30 nov): pozele 62 și 63 în joc – atac 8 cadre pentru Void Crawler Lv 2 și Lv 3. **Toți cei 6 monștri au acum mers 8 cadre + atac 8 cadre.**
 
+- v0.16.0 (30 nov): **pozele 64-71 în joc** (`tools/art9.py`; originale `art/boss1/2/3.png`, `bg2.png`, `bg3.png`, `nova8.png`, `od8.png`, `idle8.png`). Warden MK-1 / MK-2 / MK-3 cu 8 cadre (`b_0..7`, `b2_*`, `b3_*`: idle ×4, charge, fire, hurt la critică, destroyed care cade la moarte), nivelul după sector ca la monștri; MK-2 trage cu laser cyan. Fundaluri proprii: Sector 1 Neon City, Sector 2 Industrial Zone (`bg2_far/near`), Sector 3 Alien Hive (`bg3_far/near`), apoi ciclu – fără recolorare din cod (`bgFor(10+sec%3)`). Plasma Nova 8 cadre (`nv0..7`), Overdrive 8 cadre (`od0..7`), erou idle 8 cadre (`h_idle0..7`).
+
 **Urmează:**
 1. Marius spune cum se simte mega bossul (mărime, cât de greu e, recompense) și animațiile noi.
 2. Mers 8 cadre și pentru monștrii Lv 2 / Lv 3 (planșe noi, dacă vrea Marius).
@@ -56,11 +58,6 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 
 ## Planșe cerute lui Marius și încă neprimite (cum se taie când vin)
 Toate 1536x1024 dacă nu scrie altfel; personaje/iconițe pe verde, efecte pe negru. Prompturile sunt în chatul din 30 nov (numerotate).
-- Prompturi date pe 30 nov (pozele de referință au numărul scris pe o bandă neagră sus):
-  - **64 / 65 / 66 – Warden MK-1 / MK-2 / MK-3**, 4×2 pe verde (idle ×4, charge, fire, hurt, destroyed) → `b_0..7`, `b2_*`, `b3_*` (acum `b_0..5`; Lv după sector ca la monștri).
-  - **67 / 68 – fundal Sector 2 / Sector 3** (poză plină 1536x1024, aceeași compoziție ca `art/bg.png`) → `bg2_far/near`, `bg3_far/near` (acum fundalul e recolorat din cod).
-  - **69 – Plasma Nova 8 cadre**, **70 – Overdrive 8 cadre** pe negru → `nv0..7`, `od0..7` (acum 4).
-  - **71 – erou idle 8 cadre** pe verde → `h_idle0..7` (acum 4).
 
 ## Cum continui într-un chat nou
 Marius scrie „continuăm Nova Loot”. Claude: atașează repository-ul `mariussima0077-cell/nova-loot` (push), citește `CLAUDE.md` + acest fișier, lucrează în `src/template.html`, construiește cu `python3 src/build.py X.Y.Z`, testează cu `tools/t.py` (scrie capturi; are nevoie de `out/index.html` – vezi calea din script), urcă pe `main`. Pozele noi: copiate în `art/`, tăiate cu un script nou în `tools/` (model: `art4.py`), adăugate în `src/art.json`.
