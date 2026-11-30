@@ -337,7 +337,7 @@ const PT={pup:{n:'Robo-Pup',cd:2.2,h:52,mel:1,d:m=>'Front · +'+Math.round(10*m)
 cat:{n:'Volt Cat',cd:1.8,h:50,mel:1,d:m=>'Front · +'+(3*m).toFixed(1)+'% crit · claws '+Math.round(60*m)+'% damage'},
 owl:{n:'Hover Owl',cd:2,h:44,fly:1,d:m=>'Back · +'+Math.round(6*m)+'% attack speed · beam '+Math.round(50*m)+'% damage'},
 drake:{n:'Scrap Drake',cd:3.5,h:60,mel:1,d:m=>'Front · fire breath '+Math.round(200*m)+'% damage'},
-slime:{n:'Nano Slime',cd:5,h:40,d:m=>'Back · heals hero and pets '+Math.min(30,Math.round(4*m))+'% health'},
+slime:{n:'Nano Slime',cd:5,h:48,d:m=>'Back · heals hero and pets '+Math.min(30,Math.round(4*m))+'% health'},
 turtle:{n:'Shell Turtle',cd:3,h:48,mel:1,tank:1,d:m=>'Front tank · +'+Math.round(15*m)+'% health · double pet health'}};
 /* v0.22.0: pets fără niveluri – urcă în grad prin dubluri (petNeed), max Mythic; 3 pets echipați (S.peq) */
 const PTIDS=Object.keys(PT),PG=[1,1.4,2,2.9,4.2,6],petM=id=>{const o=S.pets[id];return o?PG[o.g||0]:1},petNeed=g=>2*(g+1);

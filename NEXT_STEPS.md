@@ -67,6 +67,8 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 
 - v0.22.1 (30 nov): pets din față pe rânduri diferite (`petLane`: unul jos, unul mai sus, alternativ), distanțați pe x (`86+j*34`), se opresc în fața monstrului; monștrii nu mai pot fi împinși înapoi (`e.minx`).
 
+- v0.22.2 (30 nov): **pozele 102-107 în joc** (`tools/art15.py`, `art/pet_*_idle.png`): idle 8 cadre pentru toți pets (`pt_<id>_i0..7`), scalate la mărimea planșei de mers. Nano Slime puțin mai mare.
+
 **Urmează:**
 1. Marius spune cum se simte mega bossul (mărime, cât de greu e, recompense) și animațiile noi.
 2. Mers 8 cadre și pentru monștrii Lv 2 / Lv 3 (planșe noi, dacă vrea Marius).
@@ -82,7 +84,6 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 ## Planșe cerute lui Marius și încă neprimite (cum se taie când vin)
 Toate 1536x1024 dacă nu scrie altfel; personaje/iconițe pe verde, efecte pe negru. Prompturile sunt în chatul din 30 nov (numerotate).
 
-- **102-107 – idle 8 cadre pentru pets** (pup, cat, owl, drake, slime, turtle), 4×2, pe verde, 1536x1024 → `pt_<id>_i0..7` (tăiate ca în `art13.py`, aceeași cutie / scară ca planșa de mers).
 - De discutat cu Marius: ce intră în DUNGEONS și EVENTS.
 
 ## Cum continui într-un chat nou
