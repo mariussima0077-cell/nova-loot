@@ -309,8 +309,8 @@ const DEF={gold:0,gems:50,keys:30,lvl:1,xp:0,stage:0,gear:{},crate:1,drone:1,aut
 let S=JSON.parse(JSON.stringify(DEF));
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 /* v0.24.0: deblocare pe rând (drona după 1-2, skills+summon după 1-5, pets după 1-10) + tutorial. Salvările vechi: totul deblocat, tutorial terminat. */
-if(!S.ul){S.ul=S.seen?{d:1,s:1,p:1}:{}}if(S.tut==null)S.tut=S.seen?9:0;
-const ULS={d:{st:2,n:'DRONE',at:'1-2'},s:{st:5,n:'SKILLS & SUMMON',at:'1-5'},p:{st:10,n:'PETS',at:'1-10'}},UL=k=>!!S.ul[k];
+if(!S.ul){S.ul=S.seen?{d:1,s:1,p:1,g:1}:{}}if(S.tut==null)S.tut=S.seen?9:0;
+const ULS={d:{st:2,n:'DRONE',at:'1-2'},s:{st:5,n:'SKILLS & SUMMON',at:'1-5'},p:{st:10,n:'PETS',at:'1-10'},g:{st:10,n:'DUNGEONS',at:'1-10'}};if(!S.ul.g&&S.stage>=10)S.ul.g=1;const _u0=0,UL=k=>!!S.ul[k];
 if(S.core==null)S.core=10+3*(S.drone-1);
 if(!Object.keys(S.sk).some(id=>id in{ion:1,emp:1,mines:1,nano:1,guard:1,link:1})){S.sk.ion={g:0,c:0,l:1};if(!S.deq||!S.deq.some(Boolean))S.deq=['ion',null,null]}
 if(!S.pets)S.pets={pup:{g:0,c:0}};if(!S.peq)S.peq=[S.pet&&S.pets[S.pet]?S.pet:'pup',null,null];if(S.petAuto===undefined)S.petAuto=true;
@@ -616,10 +616,10 @@ function eventsM(){openM('EVENTS','<div style="text-align:center;padding:26px 8p
 /* v0.24.0: deblocări + tutorial */
 const ulQ=[];
 function lockMsg(k){toast(ULS[k].n+' unlocks after stage '+ULS[k].at,'#ffb02e')}
-function lockUI(){$('ns').classList.toggle('lk',!UL('s'));$('nk').classList.toggle('lk',!UL('s'));$('skills').classList.toggle('lks',!UL('s'))}
-function ulShow(k){const im={d:A.d_0,s:A.i_nova,p:A.pi_pup}[k],tx={d:'Your combat drone Bolt joins the fight! It shoots by itself. Upgrade it with DRONE CORES in HERO → DRONE.',s:'Skills unlocked! Use SUMMON (tickets) to get skills. The 4 strongest are equipped by themselves and cast with AUTO.',p:'Pets unlocked! Up to 3 pets fight with you. You get them from SUMMON. Manage them in HERO → PETS.'}[k];
+function lockUI(){$('nd').classList.toggle('lk',!UL('g'));$('ns').classList.toggle('lk',!UL('s'));$('nk').classList.toggle('lk',!UL('s'));$('skills').classList.toggle('lks',!UL('s'))}
+function ulShow(k){const im={d:A.d_0,s:A.i_nova,p:A.pi_pup,g:A.n_dungeons}[k],tx={d:'Your combat drone Bolt joins the fight! It shoots by itself. Upgrade it with DRONE CORES in HERO → DRONE.',s:'Skills unlocked! Use SUMMON (tickets) to get skills. The 4 strongest are equipped by themselves and cast with AUTO.',p:'Pets unlocked! Up to 3 pets fight with you. You get them from SUMMON. Manage them in HERO → PETS.',g:'Dungeons unlocked! Win levels to get diamonds, crate keys and summon tickets. 2 entries per day each.'}[k];
   SFX.lvl();openM('NEW UNLOCK','<div class="ulw"><img alt="" src="'+im+'"><b>'+ULS[k].n+'</b><div class="note" style="text-align:center;margin-top:6px">'+tx+'</div></div><button class="btn go" id="mOk" style="width:100%;margin-top:8px">'+(k==='d'?'GREAT':'OPEN')+'</button>',false);
-  $('mOk').onclick=()=>{closeM();if(k==='s')summonM();if(k==='p')petsM()}}
+  $('mOk').onclick=()=>{closeM();if(k==='s')summonM();if(k==='p')petsM();if(k==='g')dungeonM()}}
 setInterval(()=>{if(ulQ.length&&!busy&&!M.classList.contains('show'))ulShow(ulQ.shift())},600);
 function tutUI(){let t=$('tut');if(S.tut>=2){if(t)t.remove();$('crate').classList.remove('tutp');return}
   if(!t){t=document.createElement('div');t.id='tut';$('cw').appendChild(t)}$('crate').classList.add('tutp');
@@ -747,7 +747,7 @@ function crateM(){const c=crateCost(),w=crateW(S.crate),w2=crateW(S.crate+1),t=w
   RAR.forEach((r,i)=>{const p=w[i]/t*100,p2=w2[i]/t2*100;o+='<div class="odd"><span style="color:'+r.c+'">'+r.n+'</span><div class="bar"><i style="width:'+Math.max(p>0?2:0,p)+'%;background:'+r.c+'"></i></div><span class="'+(p2>p?'up':'')+'">'+(p===0?'0':p<1?p.toFixed(2):p<10?p.toFixed(1):p.toFixed(0))+'%</span></div>'});
   const cm=S.crate>=CMAX;openM('SUPPLY CRATE · Lv '+S.crate+(cm?' (MAX)':''),o+'<button class="btn gold" id="mU" style="width:100%;margin-top:8px"'+(S.gold<c||cm?' disabled':'')+'>UPGRADE<small>'+(cm?'max level':fmt(c)+' gold · better drop rates')+'</small></button><div class="note">Epic unlocks at Lv 3, Legendary at Lv 8, Mythic at Lv 15 (very rare). Max Lv '+CMAX+'. Gear level follows the hero level.</div>');
   $('mU').onclick=()=>{if(S.gold<c||cm)return;S.gold-=c;S.crate++;SFX.lvl();hud();save();crateM()}}
-$('bc').onclick=crateM;$('nh').onclick=heroM;$('ns').onclick=()=>UL('s')?summonM():lockMsg('s');$('nk').onclick=()=>UL('s')?skillsM():lockMsg('s');$('nd').onclick=dungeonM;$('nb').onclick=eventsM;
+$('bc').onclick=crateM;$('nh').onclick=heroM;$('ns').onclick=()=>UL('s')?summonM():lockMsg('s');$('nk').onclick=()=>UL('s')?skillsM():lockMsg('s');$('nd').onclick=()=>UL('g')?dungeonM():lockMsg('g');$('nb').onclick=eventsM;
 document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('.slot');if(!s)return;const it=S.gear[s.dataset.s];if(!it){toast(slotOf(s.dataset.s).n+' — open crates to find one','#8fb6ff');return}openM(slotOf(it.s).n.toUpperCase(),'<div style="width:62%;margin:0 auto">'+card(it)+'</div>')});
 setInterval(hud,500);
 

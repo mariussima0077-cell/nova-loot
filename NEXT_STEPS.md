@@ -80,7 +80,10 @@ Joc idle RPG SF cu ladă (gen „Endless Loot”). Regulile de lucru: `CLAUDE.md
 - v0.24.0 (cerut de Marius): **tutorial de început** – bula „TAP THE CRATE” deasupra lăzii (`S.tut` 0), apoi „KEEP OPENING” (1); la prima comparație de echipament (fereastra NEW GEAR) explicația verde/roșu + culorile gradelor (2 = gata). **NEW GEAR pentru toți**: diferența pe fiecare stat (Attack/Health, Crit, Speed) cu ▲ verde / ▼ roșu, verdict „BETTER — tap EQUIP” / „WORSE — SELL…”, butonul recomandat pulsează.
 - v0.24.0: **deblocare pe rând** (`ULS`, `S.ul`, `UL()`, `lockUI()`, `ulShow()`): DRONE după stage 1-2, SKILLS + SUMMON după 1-5, PETS după 1-10. Blocat = drona nu apare/nu trage, butoanele de skill + AUTO ascunse, SUMMON/SKILLS cu lacăt în bara de jos, tab-urile DRONE/PETS cu lacăt, pets nu luptă și nu dau bonus, summon-ul nu dă pets. La deblocare: fereastra NEW UNLOCK (OPEN duce la pagina respectivă). Salvările vechi (`S.seen`) = totul deblocat, fără tutorial.
 
+- v0.24.1 (Marius: „e ok” pentru 1-2 / 1-5 / 1-10): **DUNGEONS blocat până după stage 1-10** (`ULS.g`), lacăt în bara de jos, NEW UNLOCK cu OPEN → pagina DUNGEONS. Salvările care au trecut deja de 1-10 îl au deblocat.
+
 **Urmează:**
+1. Marius încearcă dungeon-urile: dificultate și recompense (diamante, chei, tichete).
 1. Marius spune cum se simte mega bossul (mărime, cât de greu e, recompense) și animațiile noi.
 2. Mers 8 cadre și pentru monștrii Lv 2 / Lv 3 (planșe noi, dacă vrea Marius).
 3. Muzică de fundal: trebuie un fișier audio.
